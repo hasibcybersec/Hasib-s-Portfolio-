@@ -104,7 +104,8 @@ export default function InteractiveTerminal() {
     },
   ]);
 
-  const terminalEndRef = useRef<HTMLDivElement>(null);
+  // CONTAINER REF (Strictly isolated inner scroll container - NEVER touches window scroll)
+  const terminalScrollAreaRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const matrixCanvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -184,7 +185,7 @@ export default function InteractiveTerminal() {
           // Pause before starting next scenario
           const nextTimeout = setTimeout(() => {
             setCurrentScenarioIndex((prev) => (prev + 1) % autoScenarios.length);
-          }, 3200);
+          }, 3500);
 
           return () => clearTimeout(nextTimeout);
         }, 600);
@@ -196,9 +197,11 @@ export default function InteractiveTerminal() {
     return () => clearInterval(typeInterval);
   }, [isAutoPlaying, currentScenarioIndex]);
 
-  // Auto scroll to bottom
+  // STRICTLY INTERNAL SCROLL ONLY — NEVER TOUCHES WINDOW SCROLL
   useEffect(() => {
-    terminalEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    if (terminalScrollAreaRef.current) {
+      terminalScrollAreaRef.current.scrollTop = terminalScrollAreaRef.current.scrollHeight;
+    }
   }, [history, typingCommand]);
 
   const handleCommand = (cmdText: string) => {
@@ -340,6 +343,8 @@ export default function InteractiveTerminal() {
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter') {
+      e.preventDefault();
+      e.stopPropagation();
       handleCommand(input);
     }
   };
@@ -366,6 +371,7 @@ export default function InteractiveTerminal() {
           {/* Action Chips */}
           <div className="flex items-center gap-2 mt-4 md:mt-0 font-mono text-xs">
             <button
+              type="button"
               onClick={() => setIsAutoPlaying(!isAutoPlaying)}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border transition-all cursor-pointer ${
                 isAutoPlaying
@@ -378,6 +384,7 @@ export default function InteractiveTerminal() {
             </button>
 
             <button
+              type="button"
               onClick={() => setShowMatrix(!showMatrix)}
               className={`px-3 py-1.5 rounded-lg border transition-all cursor-pointer ${
                 showMatrix
@@ -392,7 +399,10 @@ export default function InteractiveTerminal() {
 
         {/* Terminal Window Box */}
         <div 
-          onClick={() => inputRef.current?.focus()}
+          onClick={() => {
+            // Focus input with preventScroll=true so it NEVER scrolls window
+            inputRef.current?.focus({ preventScroll: true });
+          }}
           className="relative rounded-2xl border border-cyan-500/30 bg-[#030611] shadow-[0_25px_60px_rgba(0,0,0,0.9),0_0_35px_rgba(0,229,255,0.15)] overflow-hidden font-mono text-xs cursor-text"
         >
           {/* Matrix Rain Canvas Overlay in Background */}
@@ -420,6 +430,7 @@ export default function InteractiveTerminal() {
               <button
                 type="button"
                 onClick={(e) => {
+                  e.preventDefault();
                   e.stopPropagation();
                   handleCommand('clear');
                 }}
@@ -430,8 +441,11 @@ export default function InteractiveTerminal() {
             </div>
           </div>
 
-          {/* Terminal Screen Body */}
-          <div className="relative z-10 p-5 sm:p-7 space-y-4 min-h-[420px] max-h-[560px] overflow-y-auto">
+          {/* STRICTLY LOCAL SCROLL CONTAINER — OVERFLOW-Y-AUTO INSIDE TERMINAL ONLY */}
+          <div 
+            ref={terminalScrollAreaRef}
+            className="relative z-10 p-5 sm:p-7 space-y-4 h-[420px] max-h-[500px] overflow-y-auto overscroll-contain"
+          >
             {history.map((item, idx) => (
               <div key={idx} className="space-y-1.5">
                 <div className="flex items-center gap-2 text-slate-400 text-xs">
@@ -482,8 +496,6 @@ export default function InteractiveTerminal() {
                 />
               </div>
             </div>
-
-            <div ref={terminalEndRef} />
           </div>
 
           {/* Quick Command Toolbar at Bottom */}
@@ -492,7 +504,9 @@ export default function InteractiveTerminal() {
             {['whoami', 'skills', 'projects', 'certs', 'nmap', 'dragon', 'matrix', 'contact'].map((cmd) => (
               <button
                 key={cmd}
+                type="button"
                 onClick={(e) => {
+                  e.preventDefault();
                   e.stopPropagation();
                   handleCommand(cmd);
                 }}
