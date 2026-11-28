@@ -11,6 +11,7 @@ import {
   GitBranch, 
   AlertTriangle 
 } from 'lucide-react';
+import GithubIcon from './GithubIcon';
 
 export default function Projects() {
   const projects = [
@@ -22,7 +23,7 @@ export default function Projects() {
       description: 'Engineered a concurrent Go/Python security tool capable of discovering unauthenticated AWS S3 buckets, exposed Azure Blob storage, and unpatched Kubernetes dashboard APIs with MITRE ATT&CK tagging.',
       impact: 'Adopted across multiple security teams to decrease external attack surface discovery time by 75%.',
       technologies: ['Golang', 'Python', 'AWS SDK', 'Docker', 'MITRE ATT&CK', 'Kali Linux'],
-      github: 'https://github.com/hasibcybersec/Hasib-s-Portfolio-',
+      github: 'https://github.com/hasibcybersec',
       demo: '#',
     },
     {
@@ -33,7 +34,7 @@ export default function Projects() {
       description: 'Performed thorough white-box & grey-box assessment of banking transaction microservices. Uncovered critical BOLA (Broken Object Level Authorization) enabling unauthorized balance transfers and JWT secret key brute-forcing.',
       impact: 'Eliminated catastrophic financial exposure prior to production regulatory go-live audit.',
       technologies: ['Burp Suite Pro', 'Postman', 'OAuth2', 'JWT Forensics', 'Python Scripts'],
-      github: 'https://github.com/hasibcybersec/Hasib-s-Portfolio-',
+      github: 'https://github.com/hasibcybersec',
       demo: '#',
     },
     {
@@ -44,7 +45,7 @@ export default function Projects() {
       description: 'Architected and documented a multi-forest hybrid Active Directory test environment replicating realistic enterprise misconfigurations (Kerberoasting, AS-REP Roasting, DCSync, and ACL abuse).',
       impact: 'Produced a comprehensive 40-page hardening guide and audit script for sysadmins.',
       technologies: ['BloodHound', 'Mimikatz', 'PowerView', 'Impacket', 'Windows Server 2022'],
-      github: 'https://github.com/hasibcybersec/Hasib-s-Portfolio-',
+      github: 'https://github.com/hasibcybersec',
       demo: '#',
     },
     {
@@ -55,7 +56,7 @@ export default function Projects() {
       description: 'Researched modern Endpoint Detection & Response (EDR) memory scanning hooks. Implemented direct system calls (Syswhispers3), AMSI/ETW memory patching, and AES-256 payload decryption.',
       impact: 'Demonstrated defensive bypass vulnerabilities to enhance corporate blue-team SIEM detection rules.',
       technologies: ['C / C++', 'Windows Internals', 'Direct Syscalls', 'Ghidra', 'x64dbg'],
-      github: 'https://github.com/hasibcybersec/Hasib-s-Portfolio-',
+      github: 'https://github.com/hasibcybersec',
       demo: '#',
     },
   ];
@@ -144,8 +145,8 @@ export default function Projects() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-cyan-400 hover:text-cyan-300 transition-colors"
                   >
-                    <GitBranch className="w-3.5 h-3.5" />
-                    <span>VIEW_REPOSITORY</span>
+                    <GithubIcon className="w-3.5 h-3.5" />
+                    <span>GITHUB_PROFILE</span>
                   </a>
                   <a
                     href="#terminal"
