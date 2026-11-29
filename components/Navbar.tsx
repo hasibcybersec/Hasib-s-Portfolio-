@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Menu, X, FileText, ChevronRight } from 'lucide-react';
+import { Menu, X, Download } from 'lucide-react';
 import GithubIcon from './GithubIcon';
 
 interface NavbarProps {
@@ -17,7 +17,7 @@ export default function Navbar({ onOpenResume }: NavbarProps) {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
 
-      const sections = ['about', 'specializations', 'arsenal', 'projects', 'terminal', 'certs', 'contact'];
+      const sections = ['about', 'focus', 'arsenal', 'projects', 'contact'];
       for (const section of sections) {
         const el = document.getElementById(section);
         if (el) {
@@ -36,10 +36,9 @@ export default function Navbar({ onOpenResume }: NavbarProps) {
 
   const navLinks = [
     { id: 'about', name: 'About', href: '#about' },
-    { id: 'specializations', name: 'Expertise', href: '#specializations' },
+    { id: 'focus', name: 'Focus', href: '#focus' },
     { id: 'arsenal', name: 'Arsenal', href: '#arsenal' },
     { id: 'projects', name: 'Projects', href: '#projects' },
-    { id: 'terminal', name: 'Terminal', href: '#terminal' },
     { id: 'contact', name: 'Contact', href: '#contact' },
   ];
 
@@ -58,8 +57,8 @@ export default function Navbar({ onOpenResume }: NavbarProps) {
       <div 
         className={`max-w-6xl mx-auto rounded-full transition-all duration-300 px-5 sm:px-6 h-14 flex items-center justify-between border ${
           scrolled 
-            ? 'bg-[#030611]/90 backdrop-blur-xl border-cyan-500/20 shadow-[0_10px_30px_rgba(0,0,0,0.8),0_0_15px_rgba(0,229,255,0.08)]' 
-            : 'bg-[#030611]/70 backdrop-blur-md border-white/10 shadow-lg'
+            ? 'bg-black/90 backdrop-blur-xl border-zinc-800 shadow-xl' 
+            : 'bg-zinc-950/70 backdrop-blur-md border-zinc-800/80 shadow-md'
         }`}
       >
         {/* Brand: Logo + Hasib */}
@@ -68,18 +67,18 @@ export default function Navbar({ onOpenResume }: NavbarProps) {
           onClick={(e) => handleLinkClick(e, '#about')}
           className="flex items-center gap-2.5 group cursor-pointer"
         >
-          <div className="w-8 h-8 rounded-full border border-cyan-500/40 bg-slate-900/90 flex items-center justify-center p-1 group-hover:border-cyan-400 group-hover:shadow-[0_0_12px_rgba(0,229,255,0.4)] transition-all">
+          <div className="w-8 h-8 rounded-full border border-zinc-800 bg-zinc-900 flex items-center justify-center p-1.5 group-hover:border-zinc-600 transition-colors">
             <img
               src="/kali-dragon-white.png"
               alt="Logo"
-              className="w-5 h-5 object-contain"
+              className="w-full h-full object-contain"
             />
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="font-mono font-bold tracking-wide text-white text-sm group-hover:text-cyan-300 transition-colors">
-              HASIB<span className="text-cyan-400">.SEC</span>
+            <span className="font-semibold text-white text-sm tracking-tight group-hover:text-zinc-200 transition-colors">
+              Hasib Hossain
             </span>
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse ml-1" title="Security Ops Online" />
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse ml-1" title="Available for audits" />
           </div>
         </a>
 
@@ -92,10 +91,10 @@ export default function Navbar({ onOpenResume }: NavbarProps) {
                 key={link.id}
                 href={link.href}
                 onClick={(e) => handleLinkClick(e, link.href)}
-                className={`px-3 py-1.5 rounded-full text-xs font-mono tracking-wider transition-all ${
+                className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all ${
                   isActive 
-                    ? 'text-cyan-300 bg-cyan-950/50 border border-cyan-500/30 shadow-[0_0_10px_rgba(0,229,255,0.15)] font-semibold' 
-                    : 'text-slate-400 hover:text-slate-200 hover:bg-white/5'
+                    ? 'text-white bg-zinc-900 border border-zinc-800' 
+                    : 'text-zinc-400 hover:text-white hover:bg-zinc-900/60'
                 }`}
               >
                 {link.name}
@@ -104,14 +103,14 @@ export default function Navbar({ onOpenResume }: NavbarProps) {
           })}
         </nav>
 
-        {/* Right Actions: GitHub + Resume */}
-        <div className="hidden sm:flex items-center gap-2.5">
+        {/* Right Action: GitHub Profile & Resume */}
+        <div className="hidden md:flex items-center gap-2.5">
           <a
             href="https://github.com/hasibcybersec"
             target="_blank"
             rel="noopener noreferrer"
+            className="w-9 h-9 rounded-full bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 flex items-center justify-center text-zinc-400 hover:text-white transition-colors"
             title="GitHub Profile"
-            className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 hover:border-cyan-400/50 flex items-center justify-center text-slate-300 hover:text-cyan-300 transition-all cursor-pointer"
           >
             <GithubIcon className="w-4 h-4" />
           </a>
@@ -119,67 +118,55 @@ export default function Navbar({ onOpenResume }: NavbarProps) {
           <button
             type="button"
             onClick={onOpenResume}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-mono text-xs font-bold tracking-wider transition-all shadow-[0_0_15px_rgba(0,229,255,0.3)] hover:shadow-[0_0_20px_rgba(0,229,255,0.5)] cursor-pointer"
+            className="px-4 py-2 rounded-full bg-white hover:bg-zinc-200 text-zinc-950 font-semibold text-xs transition-colors cursor-pointer shadow-sm flex items-center gap-1.5"
           >
-            <FileText className="w-3.5 h-3.5" />
+            <Download className="w-3.5 h-3.5" />
             <span>Resume</span>
           </button>
         </div>
 
         {/* Mobile Hamburger */}
-        <div className="flex md:hidden items-center gap-2">
-          <button
-            type="button"
-            onClick={onOpenResume}
-            className="px-2.5 py-1 rounded-full bg-cyan-500 text-slate-950 text-xs font-mono font-bold"
-          >
-            CV
-          </button>
-          
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-1.5 rounded-lg bg-white/5 text-slate-300 hover:text-cyan-400 border border-white/10"
-          >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          className="md:hidden p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-900 transition-colors"
+          aria-label="Toggle Menu"
+        >
+          {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+        </button>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Menu Dropdown */}
       {mobileMenuOpen && (
-        <div className="md:hidden mt-2 max-w-6xl mx-auto rounded-2xl bg-[#030611]/98 backdrop-blur-2xl border border-cyan-500/20 p-4 space-y-2 font-mono text-xs shadow-2xl">
+        <div className="md:hidden mt-2 max-w-6xl mx-auto rounded-2xl bg-zinc-950/95 backdrop-blur-xl border border-zinc-800 p-4 space-y-2 shadow-2xl">
           {navLinks.map((link) => (
             <a
               key={link.id}
               href={link.href}
               onClick={(e) => handleLinkClick(e, link.href)}
-              className="flex items-center justify-between text-slate-300 hover:text-cyan-400 py-2 px-3 rounded-lg hover:bg-white/5 transition-colors"
+              className="block px-4 py-2 rounded-xl text-sm font-medium text-zinc-300 hover:text-white hover:bg-zinc-900 transition-colors"
             >
-              <span>{link.name}</span>
-              <ChevronRight className="w-3.5 h-3.5 text-cyan-400/50" />
+              {link.name}
             </a>
           ))}
-          <div className="pt-2 border-t border-white/10 flex flex-col gap-2">
+          <div className="pt-2 border-t border-zinc-800 flex items-center gap-2">
             <button
               type="button"
               onClick={() => {
                 setMobileMenuOpen(false);
                 onOpenResume();
               }}
-              className="w-full py-2 rounded-xl bg-cyan-500 text-slate-950 font-mono font-bold text-xs flex items-center justify-center gap-2"
+              className="flex-1 py-2 rounded-xl bg-white text-zinc-950 font-semibold text-xs text-center"
             >
-              <FileText className="w-4 h-4" />
-              View & Download Resume
+              Download CV
             </button>
             <a
               href="https://github.com/hasibcybersec"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full py-2 rounded-xl bg-white/5 border border-white/10 text-slate-300 hover:text-cyan-400 font-mono text-xs flex items-center justify-center gap-2"
+              className="p-2 rounded-xl bg-zinc-900 text-zinc-300 hover:text-white"
             >
-              <GithubIcon className="w-4 h-4 text-cyan-400" />
-              GitHub: hasibcybersec
+              <GithubIcon className="w-4 h-4" />
             </a>
           </div>
         </div>

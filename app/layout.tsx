@@ -13,22 +13,21 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Md. Hasib | Senior Cybersecurity Specialist & Ethical Hacker",
-  description: "Official portfolio of Md. Hasib — Cybersecurity Specialist, Penetration Tester, and Red Team Operator. Features Kali Linux boot loader, security toolkits, and vulnerability research.",
+  title: "Hasib Hossain | Cybersecurity & Web Security Specialist",
+  description: "Official portfolio of Hasib Hossain — Cybersecurity & Web Security Specialist, Ethical Hacker at Etarnity Global Innovation (Khulna, Bangladesh). Web App Penetration Testing, OWASP Top 10, Kali Linux, and Security Automation.",
   keywords: [
-    'Cybersecurity',
-    'Hasib',
-    'Penetration Tester',
+    'Hasib Hossain',
+    'hasibcybersec',
+    'Cybersecurity Specialist',
+    'Web Security',
     'Ethical Hacker',
+    'Penetration Tester',
+    'OWASP Top 10',
     'Kali Linux',
-    'Offensive Security',
-    'OSCP',
-    'CEH',
-    'Red Team',
-    'VAPT',
-    'Bug Bounty',
+    'Etarnity Global Innovation',
+    'Khulna Bangladesh',
   ],
-  authors: [{ name: 'Md. Hasib' }],
+  authors: [{ name: 'Hasib Hossain' }],
   icons: {
     icon: '/kali-dragon-white.png',
   },
@@ -44,7 +43,7 @@ export default function RootLayout({
       <head>
         <link rel="icon" href="/kali-dragon-white.png" />
       </head>
-      <body className="bg-[#030712] text-slate-100 antialiased font-sans selection:bg-cyan-500 selection:text-black">
+      <body className="bg-[#000000] text-zinc-100 antialiased font-sans selection:bg-white selection:text-black">
         {children}
       </body>
     </html>

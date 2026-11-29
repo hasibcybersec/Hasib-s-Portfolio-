@@ -1,8 +1,14 @@
 'use client';
 
 import React from 'react';
-import { ArrowUp, Mail, Phone, MapPin, Building, ExternalLink } from 'lucide-react';
+import { ArrowUp, Mail } from 'lucide-react';
 import GithubIcon from './GithubIcon';
+import { 
+  LinkedInIcon, 
+  FacebookIcon, 
+  InstagramIcon, 
+  XTwitterIcon 
+} from './SocialIcons';
 
 export default function Footer() {
   const scrollToTop = () => {
@@ -10,71 +16,93 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-[#010308] border-t border-white/5 py-10 font-mono text-xs text-slate-400 relative">
+    <footer className="bg-[#000000] border-t border-zinc-900 py-12 text-xs text-zinc-400 relative">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6 pb-6 border-b border-white/5">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-zinc-900">
           
           {/* Brand Info */}
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-full border border-cyan-500/40 bg-slate-900 flex items-center justify-center p-1">
-              <img
-                src="/kali-dragon-white.png"
-                alt="Logo"
-                className="w-5 h-5 object-contain"
-              />
+          <div>
+            <div className="text-white font-bold text-sm tracking-wide">
+              Hasib Hossain
             </div>
-            <div>
-              <div className="text-white font-bold tracking-wider">
-                HASIB HOSSAIN<span className="text-cyan-400">.SEC</span>
-              </div>
-              <p className="text-[11px] text-slate-500">
-                Cybersecurity & Web Security Specialist • Etarnity Global Innovation
-              </p>
-            </div>
+            <p className="text-xs text-zinc-500 mt-1">
+              Cybersecurity & Web Security Specialist • Ethical Hacker at Etarnity Global Innovation
+            </p>
           </div>
 
-          {/* Socials & GitHub & Back to Top */}
-          <div className="flex flex-wrap items-center gap-3">
+          {/* Social Links */}
+          <div className="flex items-center gap-3">
             <a
               href="https://github.com/hasibcybersec"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 hover:border-cyan-400 text-slate-300 hover:text-cyan-300 transition-colors"
-              title="Hasib's GitHub Profile"
+              className="p-2 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-zinc-700 text-zinc-400 hover:text-white transition-colors"
+              title="GitHub"
             >
-              <GithubIcon className="w-4 h-4 text-cyan-400" />
-              <span className="text-xs font-mono">github.com/hasibcybersec</span>
+              <GithubIcon className="w-4 h-4" />
             </a>
 
             <a
-              href="mailto:hasib.cyber.etarnity@gmail.com"
-              className="p-2 rounded-full bg-white/5 border border-white/10 hover:border-cyan-400 text-slate-300 hover:text-cyan-300 transition-colors"
-              title="Email Hasib"
+              href="https://www.linkedin.com/in/hasibcybersec/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-2 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-zinc-700 text-zinc-400 hover:text-sky-400 transition-colors"
+              title="LinkedIn"
             >
-              <Mail className="w-4 h-4 text-cyan-400" />
+              <LinkedInIcon className="w-4 h-4" />
+            </a>
+
+            <a
+              href="https://www.facebook.com/hasibcybersec"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-2 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-zinc-700 text-zinc-400 hover:text-blue-400 transition-colors"
+              title="Facebook"
+            >
+              <FacebookIcon className="w-4 h-4" />
+            </a>
+
+            <a
+              href="https://www.instagram.com/hasibcybersec/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-2 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-zinc-700 text-zinc-400 hover:text-pink-400 transition-colors"
+              title="Instagram"
+            >
+              <InstagramIcon className="w-4 h-4" />
+            </a>
+
+            <a
+              href="https://x.com/hasibcybersec"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-2 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-zinc-700 text-zinc-400 hover:text-white transition-colors"
+              title="X"
+            >
+              <XTwitterIcon className="w-4 h-4" />
             </a>
 
             <button
               type="button"
               onClick={scrollToTop}
-              className="p-2 rounded-full bg-white/5 border border-white/10 hover:border-cyan-400 text-slate-300 hover:text-cyan-300 transition-colors cursor-pointer flex items-center gap-1"
-              title="Return to top"
+              className="p-2 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-zinc-700 text-zinc-400 hover:text-white transition-colors ml-2 cursor-pointer"
+              title="Back to Top"
             >
-              <ArrowUp className="w-4 h-4 text-cyan-400" />
+              <ArrowUp className="w-4 h-4" />
             </button>
           </div>
 
         </div>
 
-        {/* Legal Disclaimer & Status */}
-        <div className="pt-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-500">
+        {/* Bottom Note */}
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500">
           <p>
-            © {new Date().getFullYear()} Hasib Hossain. Ethical Hacker & Web Security Specialist at Etarnity Global Innovation (Khulna, BD).
+            © {new Date().getFullYear()} Hasib Hossain. Built with Next.js & Tailwind CSS.
           </p>
           <div className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block animate-pulse" />
-            <span className="text-slate-400">DEFENSIVE STATUS: OPTIMAL // LIVE</span>
+            <span className="w-2 h-2 rounded-full bg-emerald-400 inline-block animate-pulse" />
+            <span>Khulna, Bangladesh • Etarnity Global Innovation</span>
           </div>
         </div>
 
