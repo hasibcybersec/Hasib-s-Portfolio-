@@ -10,7 +10,9 @@ import {
   Download, 
   CheckCircle2, 
   ArrowUpRight,
-  MessageSquare
+  MessageSquare,
+  Copy,
+  Check
 } from 'lucide-react';
 import GithubIcon from './GithubIcon';
 import { 
@@ -27,12 +29,19 @@ interface ContactProps {
 
 export default function Contact({ onOpenResume }: ContactProps) {
   const [submitted, setSubmitted] = useState(false);
+  const [copiedEmail, setCopiedEmail] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     subject: '',
     message: '',
   });
+
+  const handleCopyEmail = () => {
+    navigator.clipboard.writeText('hasib.cyber.etarnity@gmail.com');
+    setCopiedEmail(true);
+    setTimeout(() => setCopiedEmail(false), 2200);
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -65,7 +74,7 @@ export default function Contact({ onOpenResume }: ContactProps) {
           
           {/* Left: Clean Form */}
           <div className="lg:col-span-7">
-            <div className="rounded-2xl bg-zinc-950/60 border border-zinc-800/80 p-6 sm:p-8 shadow-lg">
+            <div className="rounded-3xl bg-zinc-950/60 border border-zinc-800/80 p-6 sm:p-8 shadow-xl">
               
               {submitted ? (
                 <div className="py-12 text-center space-y-3">
@@ -138,7 +147,7 @@ export default function Contact({ onOpenResume }: ContactProps) {
 
                   <button
                     type="submit"
-                    className="w-full py-3.5 rounded-xl bg-white hover:bg-zinc-200 text-zinc-950 font-semibold text-xs tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer shadow-sm"
+                    className="w-full py-3.5 rounded-xl bg-white hover:bg-zinc-200 text-zinc-950 font-semibold text-xs tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md"
                   >
                     <Send className="w-4 h-4" />
                     <span>Send Message</span>
@@ -153,16 +162,26 @@ export default function Contact({ onOpenResume }: ContactProps) {
           <div className="lg:col-span-5 space-y-5">
             
             {/* Direct Official Channels */}
-            <div className="rounded-2xl bg-zinc-950/60 border border-zinc-800/80 p-6 space-y-4">
-              <h4 className="text-xs font-mono font-bold text-zinc-300 uppercase tracking-wider">
-                Direct Channels
-              </h4>
+            <div className="rounded-3xl bg-zinc-950/60 border border-zinc-800/80 p-6 sm:p-7 space-y-4 shadow-xl">
+              <div className="flex items-center justify-between">
+                <h4 className="text-xs font-mono font-bold text-zinc-300 uppercase tracking-wider">
+                  Direct Coordinates
+                </h4>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className="flex items-center gap-1.5 text-[11px] font-mono text-sky-400 hover:text-sky-300 transition-colors cursor-pointer"
+                >
+                  {copiedEmail ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                  <span>{copiedEmail ? 'Copied!' : 'Copy Email'}</span>
+                </button>
+              </div>
 
               <div className="space-y-2.5">
                 {/* Email */}
                 <a
                   href="mailto:hasib.cyber.etarnity@gmail.com"
-                  className="flex items-center justify-between p-3.5 rounded-xl bg-zinc-900/50 border border-zinc-800 hover:border-zinc-700 text-zinc-300 hover:text-white transition-colors group"
+                  className="flex items-center justify-between p-3.5 rounded-2xl bg-zinc-900/50 border border-zinc-800 hover:border-zinc-700 text-zinc-300 hover:text-white transition-all group"
                 >
                   <div className="flex items-center gap-3 truncate">
                     <Mail className="w-4 h-4 text-sky-400 shrink-0" />
@@ -176,7 +195,7 @@ export default function Contact({ onOpenResume }: ContactProps) {
                   href="https://wa.me/8801873510583"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between p-3.5 rounded-xl bg-zinc-900/50 border border-zinc-800 hover:border-zinc-700 text-zinc-300 hover:text-white transition-colors group"
+                  className="flex items-center justify-between p-3.5 rounded-2xl bg-zinc-900/50 border border-zinc-800 hover:border-zinc-700 text-zinc-300 hover:text-white transition-all group"
                 >
                   <div className="flex items-center gap-3">
                     <WhatsAppIcon className="w-4 h-4 text-emerald-400 shrink-0" />
@@ -190,7 +209,7 @@ export default function Contact({ onOpenResume }: ContactProps) {
                   href="https://github.com/hasibcybersec"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between p-3.5 rounded-xl bg-zinc-900/50 border border-zinc-800 hover:border-zinc-700 text-zinc-300 hover:text-white transition-colors group"
+                  className="flex items-center justify-between p-3.5 rounded-2xl bg-zinc-900/50 border border-zinc-800 hover:border-zinc-700 text-zinc-300 hover:text-white transition-all group"
                 >
                   <div className="flex items-center gap-3">
                     <GithubIcon className="w-4 h-4 text-zinc-400 shrink-0" />
@@ -204,7 +223,7 @@ export default function Contact({ onOpenResume }: ContactProps) {
                   href="https://www.linkedin.com/in/hasibcybersec/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between p-3.5 rounded-xl bg-zinc-900/50 border border-zinc-800 hover:border-zinc-700 text-zinc-300 hover:text-white transition-colors group"
+                  className="flex items-center justify-between p-3.5 rounded-2xl bg-zinc-900/50 border border-zinc-800 hover:border-zinc-700 text-zinc-300 hover:text-white transition-all group"
                 >
                   <div className="flex items-center gap-3">
                     <LinkedInIcon className="w-4 h-4 text-sky-400 shrink-0" />
@@ -222,7 +241,7 @@ export default function Contact({ onOpenResume }: ContactProps) {
                 </div>
                 <div className="flex items-center gap-1.5">
                   <MapPin className="w-3.5 h-3.5 text-zinc-500" />
-                  <span>Khulna, Bangladesh</span>
+                  <span>Khulna, BD</span>
                 </div>
               </div>
 
@@ -230,19 +249,19 @@ export default function Contact({ onOpenResume }: ContactProps) {
 
             {/* Resume Action Card */}
             {onOpenResume && (
-              <div className="rounded-2xl bg-zinc-950/60 border border-zinc-800/80 p-6 flex items-center justify-between gap-4">
+              <div className="rounded-3xl bg-zinc-950/60 border border-zinc-800/80 p-6 flex items-center justify-between gap-4 shadow-lg">
                 <div>
                   <h4 className="text-sm font-semibold text-white">
-                    Need Hasib&apos;s Full Resume?
+                    Official Curriculum Vitae
                   </h4>
                   <p className="text-xs text-zinc-400 mt-1">
-                    Download official CV in PDF format.
+                    Download complete CV in PDF format.
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={onOpenResume}
-                  className="px-4 py-2.5 rounded-xl bg-white hover:bg-zinc-200 text-zinc-950 font-semibold text-xs transition-colors shrink-0 cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl bg-white hover:bg-zinc-200 text-zinc-950 font-semibold text-xs transition-all shrink-0 cursor-pointer shadow-sm"
                 >
                   Download CV
                 </button>
