@@ -57,16 +57,16 @@ export default function Contact({ onOpenResume }: ContactProps) {
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         
         {/* Section Heading */}
-        <div className="max-w-2xl mb-14">
-          <div className="inline-flex items-center gap-2 text-xs font-mono tracking-widest text-sky-400 uppercase mb-3">
-            <MessageSquare className="w-4 h-4" />
-            <span>COMMISSION & CONTACT</span>
+        <div className="max-w-2xl mb-12">
+          <div className="inline-flex items-center gap-2 text-xs font-mono text-zinc-400 mb-3">
+            <MessageSquare className="w-4 h-4 text-zinc-400" />
+            <span>Commission and contact</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
-            Get in Touch for Security Engagements
+          <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-100">
+            Get in touch for security engagements
           </h2>
           <p className="text-zinc-400 text-sm mt-3 leading-relaxed">
-            Have a project or security inquiry? Feel free to reach out directly via email, WhatsApp, or through the contact form below.
+            Have a project or security inquiry? Reach out directly via email, WhatsApp, or through the contact form below.
           </p>
         </div>
 

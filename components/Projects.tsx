@@ -51,17 +51,17 @@ export default function Projects() {
   ];
 
   return (
-    <section id="projects" className="py-20 md:py-28 bg-[#020204] border-t border-zinc-900 relative">
+    <section id="projects" className="py-20 md:py-24 bg-[#09090b] border-t border-zinc-800/80 relative">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         
         {/* Section Header */}
-        <div className="max-w-2xl mb-14">
-          <div className="inline-flex items-center gap-2 text-xs font-mono tracking-widest text-sky-400 uppercase mb-3">
-            <FolderGit2 className="w-4 h-4" />
-            <span>FEATURED PROJECTS</span>
+        <div className="max-w-2xl mb-12">
+          <div className="inline-flex items-center gap-2 text-xs font-mono text-zinc-400 mb-3">
+            <FolderGit2 className="w-4 h-4 text-zinc-400" />
+            <span>Featured projects</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
-            Live Security Tools & Web Platforms
+          <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-100">
+            Live security tools and web platforms
           </h2>
           <p className="text-zinc-400 text-sm mt-3 leading-relaxed">
             Real-world security auditing tools and cryptographic suites designed, engineered, and maintained by Hasib Hossain.
@@ -69,41 +69,41 @@ export default function Projects() {
         </div>
 
         {/* Featured Projects Cards */}
-        <div className="space-y-16">
+        <div className="space-y-12">
           {projects.map((project) => (
             <div
               key={project.id}
-              className="rounded-3xl bg-zinc-950/70 border border-zinc-800/80 overflow-hidden shadow-2xl hover:border-zinc-700/80 transition-all"
+              className="rounded-2xl bg-zinc-900/40 border border-zinc-800 overflow-hidden hover:border-zinc-700 transition-colors"
             >
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
                 
-                {/* Browser Frame with 100% Full Visible Screenshot (No Crop / No Cut Off) */}
-                <div className="lg:col-span-7 bg-zinc-950 p-4 sm:p-7 flex flex-col justify-center border-b lg:border-b-0 lg:border-r border-zinc-800/80">
+                {/* Browser Frame with 100% Full Visible Screenshot */}
+                <div className="lg:col-span-7 bg-zinc-950 p-4 sm:p-6 flex flex-col justify-center border-b lg:border-b-0 lg:border-r border-zinc-800">
                   
                   {/* macOS Browser Chrome Window */}
-                  <div className="rounded-2xl overflow-hidden border border-zinc-800 bg-zinc-900 shadow-2xl">
-                    <div className="px-4 py-3 bg-zinc-900/90 border-b border-zinc-800 flex items-center justify-between text-xs text-zinc-400">
-                      <div className="flex items-center gap-2">
-                        <span className="w-3 h-3 rounded-full bg-red-500/80 inline-block" />
-                        <span className="w-3 h-3 rounded-full bg-amber-500/80 inline-block" />
-                        <span className="w-3 h-3 rounded-full bg-emerald-500/80 inline-block" />
+                  <div className="rounded-xl overflow-hidden border border-zinc-800 bg-zinc-900">
+                    <div className="px-4 py-2.5 bg-zinc-900 border-b border-zinc-800 flex items-center justify-between text-xs text-zinc-400">
+                      <div className="flex items-center gap-1.5">
+                        <span className="w-2.5 h-2.5 rounded-full bg-zinc-700 inline-block" />
+                        <span className="w-2.5 h-2.5 rounded-full bg-zinc-700 inline-block" />
+                        <span className="w-2.5 h-2.5 rounded-full bg-zinc-700 inline-block" />
                       </div>
                       
                       {/* URL address mockup */}
                       <div className="flex items-center gap-1.5 px-3 py-1 rounded-md bg-zinc-950 border border-zinc-800 text-[11px] font-mono text-zinc-400 truncate max-w-[280px]">
-                        <Lock className="w-3 h-3 text-emerald-400 shrink-0" />
+                        <Lock className="w-3 h-3 text-emerald-500 shrink-0" />
                         <span className="truncate">{project.liveUrl.replace('https://', '')}</span>
                       </div>
                       
                       <div className="w-8" />
                     </div>
 
-                    {/* Screenshot Window (100% visible, fully readable, no crop) */}
-                    <div className="w-full bg-zinc-950 flex items-center justify-center p-2 sm:p-4">
+                    {/* Screenshot Window (100% visible, no crop) */}
+                    <div className="w-full bg-zinc-950 flex items-center justify-center p-2 sm:p-3">
                       <img
                         src={project.image}
                         alt={project.title}
-                        className="w-full h-auto max-h-[380px] object-contain rounded-xl shadow-inner border border-zinc-800/60"
+                        className="w-full h-auto max-h-[380px] object-contain rounded-lg border border-zinc-800/60"
                       />
                     </div>
                   </div>
@@ -111,23 +111,23 @@ export default function Projects() {
                 </div>
 
                 {/* Project Info & Direct Actions */}
-                <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between">
+                <div className="lg:col-span-5 p-6 sm:p-7 flex flex-col justify-between">
                   <div className="space-y-4">
                     
                     {/* Status Pill */}
                     <div className="flex items-center justify-between">
-                      <span className="text-[11px] font-mono px-3 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-sky-400 font-medium uppercase tracking-wider">
-                        {project.tag}
+                      <span className="text-xs px-2.5 py-0.5 rounded-md bg-zinc-900 border border-zinc-800 text-zinc-300 font-medium">
+                        {project.tag === 'FLAGSHIP APPSEC TOOL' ? 'AppSec tool' : 'Crypto suite'}
                       </span>
                       <span className="inline-flex items-center gap-1.5 text-xs text-emerald-400 font-medium">
-                        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                        Live Deployed
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                        Live deployed
                       </span>
                     </div>
 
                     {/* Title & Subtitle */}
                     <div>
-                      <h3 className="text-2xl font-bold tracking-tight text-white">
+                      <h3 className="text-2xl font-semibold tracking-tight text-zinc-100">
                         {project.title}
                       </h3>
                       <p className="text-xs text-zinc-400 mt-1 font-mono leading-relaxed">
@@ -142,12 +142,12 @@ export default function Projects() {
 
                     {/* Core Capabilities */}
                     <div className="space-y-2 pt-2">
-                      <div className="text-xs font-semibold text-zinc-400 uppercase tracking-wider">
-                        Core Capabilities:
+                      <div className="text-xs font-medium text-zinc-400">
+                        Core capabilities
                       </div>
                       {project.features.map((feature, i) => (
                         <div key={i} className="flex items-start gap-2.5 text-xs text-zinc-300">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-sky-400 shrink-0 mt-0.5" />
+                          <CheckCircle2 className="w-3.5 h-3.5 text-zinc-400 shrink-0 mt-0.5" />
                           <span>{feature}</span>
                         </div>
                       ))}
@@ -158,7 +158,7 @@ export default function Projects() {
                       {project.technologies.map((tech) => (
                         <span
                           key={tech}
-                          className="px-2.5 py-1 rounded-lg bg-zinc-900/90 border border-zinc-800/80 text-[11px] text-zinc-400 font-mono"
+                          className="px-2.5 py-1 rounded-md bg-zinc-900 border border-zinc-800 text-[11px] text-zinc-400 font-mono"
                         >
                           {tech}
                         </span>
@@ -168,14 +168,14 @@ export default function Projects() {
                   </div>
 
                   {/* Actions */}
-                  <div className="flex items-center gap-3 pt-6 mt-6 border-t border-zinc-900">
+                  <div className="flex items-center gap-3 pt-6 mt-6 border-t border-zinc-800/80">
                     <a
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-zinc-200 text-zinc-950 font-semibold text-xs transition-all shadow-md cursor-pointer"
+                      className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-100 hover:bg-white text-zinc-950 font-medium text-xs transition-colors cursor-pointer"
                     >
-                      <span>Launch Live Demo</span>
+                      <span>Launch live demo</span>
                       <ArrowUpRight className="w-4 h-4" />
                     </a>
 
@@ -183,7 +183,7 @@ export default function Projects() {
                       href={project.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 hover:text-white text-xs font-medium transition-all cursor-pointer shadow-sm"
+                      className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 hover:text-white text-xs font-medium transition-colors cursor-pointer"
                       title="View GitHub Repository"
                     >
                       <GithubIcon className="w-4 h-4" />

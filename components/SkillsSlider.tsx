@@ -106,21 +106,21 @@ export default function SkillsSlider() {
   const totalToolCount = skillCategories.reduce((acc, c) => acc + c.tools.length, 0);
 
   return (
-    <section id="arsenal" className="py-20 md:py-28 bg-[#000000] border-t border-zinc-900 relative">
+    <section id="arsenal" className="py-20 md:py-24 bg-[#09090b] border-t border-zinc-800/80 relative">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
           <div>
-            <div className="inline-flex items-center gap-2 text-xs font-mono tracking-widest text-sky-400 uppercase mb-3">
-              <Wrench className="w-4 h-4" />
-              <span>TECHNICAL ARSENAL</span>
+            <div className="inline-flex items-center gap-2 text-xs font-mono text-zinc-400 mb-3">
+              <Wrench className="w-4 h-4 text-zinc-400" />
+              <span>Technical arsenal</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white">
-              Languages, Recon & Exploitation Tools
+            <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-100">
+              Languages, recon and exploitation tools
             </h2>
             <p className="text-zinc-400 text-sm mt-3 max-w-2xl leading-relaxed">
-              Official offensive security toolset, penetration testing frameworks, full-stack technologies, and server infrastructure utilized daily.
+              Offensive security toolset, penetration testing frameworks, full-stack technologies, and server infrastructure utilized daily.
             </p>
           </div>
 
@@ -129,23 +129,23 @@ export default function SkillsSlider() {
             <button
               type="button"
               onClick={() => setActiveCategory('all')}
-              className={`px-4 py-2 rounded-xl transition-all cursor-pointer font-medium ${
+              className={`px-3.5 py-2 rounded-lg transition-colors cursor-pointer font-medium ${
                 activeCategory === 'all'
-                  ? 'bg-white text-zinc-950 font-semibold shadow-md'
-                  : 'bg-zinc-900/80 border border-zinc-800 text-zinc-400 hover:text-white hover:bg-zinc-800'
+                  ? 'bg-zinc-100 text-zinc-950'
+                  : 'bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white hover:bg-zinc-800'
               }`}
             >
-              All Tools ({totalToolCount})
+              All tools ({totalToolCount})
             </button>
             {skillCategories.map((cat) => (
               <button
                 key={cat.id}
                 type="button"
                 onClick={() => setActiveCategory(cat.id)}
-                className={`px-3.5 py-2 rounded-xl transition-all cursor-pointer font-medium ${
+                className={`px-3.5 py-2 rounded-lg transition-colors cursor-pointer font-medium ${
                   activeCategory === cat.id
-                    ? 'bg-white text-zinc-950 font-semibold shadow-md'
-                    : 'bg-zinc-900/80 border border-zinc-800 text-zinc-400 hover:text-white hover:bg-zinc-800'
+                    ? 'bg-zinc-100 text-zinc-950'
+                    : 'bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white hover:bg-zinc-800'
                 }`}
               >
                 {cat.title.split(',')[0]}
@@ -155,54 +155,50 @@ export default function SkillsSlider() {
         </div>
 
         {/* Categories Showcase */}
-        <div className="space-y-10">
+        <div className="space-y-8">
           {filteredCategories.map((category) => {
             const CatIcon = category.icon;
             return (
               <div 
                 key={category.id}
-                className="rounded-3xl bg-zinc-950/60 border border-zinc-800/80 p-6 sm:p-8 shadow-sm"
+                className="rounded-2xl bg-zinc-900/40 border border-zinc-800 p-6 sm:p-7"
               >
                 {/* Category Header */}
-                <div className="flex items-center justify-between pb-5 mb-6 border-b border-zinc-900">
+                <div className="flex items-center justify-between pb-4 mb-6 border-b border-zinc-800/80">
                   <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center text-sky-400 shadow-sm">
+                    <div className="w-8 h-8 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center text-zinc-300">
                       <CatIcon className="w-4 h-4" />
                     </div>
                     <div>
-                      <h3 className="text-base font-semibold text-white tracking-tight">
+                      <h3 className="text-base font-medium text-zinc-100 tracking-tight">
                         {category.title}
                       </h3>
                       <p className="text-xs text-zinc-500">
-                        {category.tools.length} verified technologies
+                        {category.tools.length} technologies
                       </p>
                     </div>
                   </div>
-
-                  <span className="text-[11px] font-mono text-zinc-500 uppercase tracking-wider hidden sm:inline-block">
-                    Verified Tools
-                  </span>
                 </div>
 
                 {/* Grid of Authentic SVG Tool Badges */}
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-4">
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
                   {category.tools.map((tool) => (
                     <div
                       key={tool.name}
-                      className="flex flex-col items-center justify-center p-4 rounded-2xl bg-zinc-900/40 border border-zinc-800/60 hover:border-zinc-700 hover:bg-zinc-900/80 transition-all text-center group shadow-sm hover:shadow-md cursor-default"
+                      className="flex flex-col items-center justify-center p-4 rounded-xl bg-zinc-900/60 border border-zinc-800/80 hover:border-zinc-700 hover:bg-zinc-900 transition-colors text-center"
                     >
-                      <div className="w-12 h-12 flex items-center justify-center mb-3">
+                      <div className="w-11 h-11 flex items-center justify-center mb-2.5">
                         <img
                           src={tool.icon}
                           alt={tool.name}
                           title={tool.name}
-                          className="max-w-[42px] max-h-[42px] object-contain select-none group-hover:scale-105 transition-transform duration-200"
+                          className="max-w-[40px] max-h-[40px] object-contain select-none"
                         />
                       </div>
-                      <span className="text-xs font-semibold text-zinc-200 group-hover:text-white transition-colors">
+                      <span className="text-xs font-medium text-zinc-200">
                         {tool.name}
                       </span>
-                      <span className="text-[10px] text-zinc-500 font-mono mt-0.5 truncate max-w-[130px]">
+                      <span className="text-[11px] text-zinc-500 mt-0.5 truncate max-w-[130px]">
                         {tool.category}
                       </span>
                     </div>
