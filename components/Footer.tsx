@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { ArrowUp } from 'lucide-react';
+import { ArrowUp, Mail, Phone, MapPin, Building, ExternalLink } from 'lucide-react';
 import GithubIcon from './GithubIcon';
 
 export default function Footer() {
@@ -26,16 +26,16 @@ export default function Footer() {
             </div>
             <div>
               <div className="text-white font-bold tracking-wider">
-                MD. HASIB<span className="text-cyan-400">.SEC</span>
+                HASIB HOSSAIN<span className="text-cyan-400">.SEC</span>
               </div>
               <p className="text-[11px] text-slate-500">
-                Offensive & Defensive Security Specialist
+                Cybersecurity & Web Security Specialist • Etarnity Global Innovation
               </p>
             </div>
           </div>
 
-          {/* Direct GitHub Profile Link & Back to Top */}
-          <div className="flex items-center gap-3">
+          {/* Socials & GitHub & Back to Top */}
+          <div className="flex flex-wrap items-center gap-3">
             <a
               href="https://github.com/hasibcybersec"
               target="_blank"
@@ -45,6 +45,14 @@ export default function Footer() {
             >
               <GithubIcon className="w-4 h-4 text-cyan-400" />
               <span className="text-xs font-mono">github.com/hasibcybersec</span>
+            </a>
+
+            <a
+              href="mailto:hasib.cyber.etarnity@gmail.com"
+              className="p-2 rounded-full bg-white/5 border border-white/10 hover:border-cyan-400 text-slate-300 hover:text-cyan-300 transition-colors"
+              title="Email Hasib"
+            >
+              <Mail className="w-4 h-4 text-cyan-400" />
             </a>
 
             <button
@@ -62,11 +70,11 @@ export default function Footer() {
         {/* Legal Disclaimer & Status */}
         <div className="pt-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-500">
           <p>
-            © {new Date().getFullYear()} Md. Hasib. Authorized offensive security research & infrastructure defense.
+            © {new Date().getFullYear()} Hasib Hossain. Ethical Hacker & Web Security Specialist at Etarnity Global Innovation (Khulna, BD).
           </p>
           <div className="flex items-center gap-2">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block animate-pulse" />
-            <span className="text-slate-400">STATUS: ACTIVE // ALL SYSTEMS OPERATIONAL</span>
+            <span className="text-slate-400">DEFENSIVE STATUS: OPTIMAL // LIVE</span>
           </div>
         </div>
 

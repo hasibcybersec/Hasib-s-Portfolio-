@@ -11,7 +11,14 @@ import {
   Award, 
   ExternalLink,
   ChevronRight,
-  ShieldAlert
+  ShieldAlert,
+  MapPin,
+  Building,
+  Mail,
+  Phone,
+  Bug,
+  Code2,
+  Server
 } from 'lucide-react';
 import GithubIcon from './GithubIcon';
 
@@ -20,14 +27,31 @@ interface HeroProps {
 }
 
 export default function Hero({ onOpenResume }: HeroProps) {
-  // Use user's profile image if placed in public/profile.jpg, fallback to avatar.svg
   const [imgSrc, setImgSrc] = useState('/profile.jpg');
 
   const stats = [
-    { label: 'Security Audits', value: '150+', desc: 'Enterprises & Web Platforms' },
-    { label: 'CVEs & Zero-Days', value: '45+', desc: 'Responsible Disclosures' },
-    { label: 'Defense Reliability', value: '99.9%', desc: 'Breach-Free Architecture' },
-    { label: 'Global CTF Rank', value: 'Top 1%', desc: 'TryHackMe & HackTheBox' },
+    { label: 'Security Engagements', value: '150+', desc: 'Audits & Pentests' },
+    { label: 'Vulnerabilities Identified', value: '250+', desc: 'OWASP Top 10 & API Flaws' },
+    { label: 'Infrastructure Uptime', value: '99.9%', desc: 'Hardened Deployments' },
+    { label: 'TryHackMe & HTB', value: 'Top 1%', desc: 'Offensive Security Labs' },
+  ];
+
+  const focusPoints = [
+    {
+      icon: ShieldCheck,
+      title: 'Web App Pentesting',
+      desc: 'OWASP Top 10, XSS, SQLi, CSRF, SSRF & Auth flaws with Burp Suite, OWASP ZAP & ffuf',
+    },
+    {
+      icon: Server,
+      title: 'Kali Linux Recon',
+      desc: 'Nmap, Gobuster, SSLScan, Wireshark, Metasploit & custom Python/Bash automation',
+    },
+    {
+      icon: Code2,
+      title: 'Full-Stack Hardening',
+      desc: 'Hardening React, Next.js, PHP, Node.js, Docker & Cloudflare zero-trust systems',
+    },
   ];
 
   return (
@@ -36,7 +60,7 @@ export default function Hero({ onOpenResume }: HeroProps) {
       {/* Subtle Grid & Atmosphere */}
       <div className="absolute inset-0 cyber-grid opacity-25 pointer-events-none" />
       <div 
-        className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[500px] pointer-events-none rounded-full blur-[150px] opacity-20"
+        className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[550px] pointer-events-none rounded-full blur-[160px] opacity-20"
         style={{ background: 'radial-gradient(circle, #00e5ff 0%, #0369a1 40%, transparent 80%)' }}
       />
 
@@ -52,44 +76,62 @@ export default function Hero({ onOpenResume }: HeroProps) {
             transition={{ duration: 0.6 }}
             className="lg:col-span-7 space-y-6"
           >
-            {/* Status Pill */}
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/40 border border-cyan-500/30 text-xs font-mono text-cyan-300">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-              <span>Available for Security Engagements & Audits</span>
+            {/* Status Pills */}
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/40 border border-cyan-500/30 text-xs font-mono text-cyan-300">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
+                <span>Available for Security Audits & Consulting</span>
+              </div>
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900/80 border border-slate-700/50 text-xs font-mono text-slate-300">
+                <Building className="w-3.5 h-3.5 text-cyan-400" />
+                <span>Etarnity Global Innovation</span>
+              </div>
             </div>
 
             {/* Headline */}
             <div className="space-y-2">
-              <h2 className="text-sm font-mono tracking-widest text-slate-400 uppercase">
-                Cybersecurity Specialist & Ethical Hacker
-              </h2>
+              <div className="flex items-center gap-2 text-xs font-mono tracking-widest text-slate-400 uppercase">
+                <MapPin className="w-3.5 h-3.5 text-cyan-400" />
+                <span>Khulna, Bangladesh • Ethical Hacker & AppSec</span>
+              </div>
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white font-mono tracking-tight leading-tight">
-                MD. <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-300 to-blue-500">HASIB</span>
+                HASIB <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-300 to-blue-500">HOSSAIN</span>
               </h1>
+              <p className="text-cyan-400 font-mono text-sm sm:text-base font-semibold">
+                Cybersecurity & Web Security Specialist | Ethical Hacker
+              </p>
             </div>
 
             {/* Concise Bio */}
             <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-xl font-sans">
-              Safeguarding mission-critical systems through adversarial offensive simulation. 
-              Specialized in <span className="text-cyan-300 font-medium">Web Application Pentesting (OWASP Top 10)</span>, 
-              <span className="text-cyan-300 font-medium"> Active Directory Red Teaming</span>, and 
-              <span className="text-cyan-300 font-medium"> Cloud Infrastructure Hardening</span>.
+              I specialize in <span className="text-cyan-300 font-medium">web application penetration testing</span>, 
+              <span className="text-cyan-300 font-medium"> OWASP Top 10 vulnerability assessment</span>, 
+              <span className="text-cyan-300 font-medium"> SSL/TLS & API auditing</span>, and 
+              <span className="text-cyan-300 font-medium"> Kali Linux reconnaissance & exploitation</span>. 
+              Alongside Python & Bash security automation, I harden resilient full-stack systems from code to cloud deployment.
             </p>
 
-            {/* Concise Credential Chips */}
-            <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-slate-300">
-              {['OSCP Certified', 'CEH v12', 'CompTIA Security+', 'eJPT', 'CISSP Candidate'].map((badge) => (
-                <span 
-                  key={badge}
-                  className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300 hover:border-cyan-400/50 hover:text-cyan-300 transition-colors"
-                >
-                  {badge}
-                </span>
-              ))}
+            {/* Focus Highlights */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+              {focusPoints.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div 
+                    key={item.title}
+                    className="p-3 rounded-xl bg-white/[0.02] border border-white/5 hover:border-cyan-500/30 transition-all"
+                  >
+                    <div className="flex items-center gap-2 mb-1">
+                      <Icon className="w-4 h-4 text-cyan-400 shrink-0" />
+                      <span className="font-mono font-bold text-xs text-white">{item.title}</span>
+                    </div>
+                    <p className="text-[11px] text-slate-400 leading-normal">{item.desc}</p>
+                  </div>
+                );
+              })}
             </div>
 
             {/* Action Buttons */}
-            <div className="flex flex-wrap items-center gap-3.5 pt-2 font-mono text-xs">
+            <div className="flex flex-wrap items-center gap-3 pt-2 font-mono text-xs">
               <button
                 type="button"
                 onClick={onOpenResume}
@@ -98,6 +140,14 @@ export default function Hero({ onOpenResume }: HeroProps) {
                 <Download className="w-4 h-4" />
                 <span>DOWNLOAD RESUME (CV)</span>
               </button>
+
+              <a
+                href="#projects"
+                className="flex items-center gap-2 px-4 py-3 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 hover:border-cyan-400/50 text-slate-200 tracking-wider transition-all cursor-pointer"
+              >
+                <ShieldAlert className="w-4 h-4 text-cyan-400" />
+                <span>LIVE TOOLS</span>
+              </a>
 
               <a
                 href="#terminal"
@@ -115,6 +165,24 @@ export default function Hero({ onOpenResume }: HeroProps) {
                 title="GitHub Profile"
               >
                 <GithubIcon className="w-4 h-4" />
+              </a>
+            </div>
+
+            {/* Direct Contact Snippets */}
+            <div className="flex flex-wrap items-center gap-4 pt-2 text-xs font-mono text-slate-400">
+              <a 
+                href="mailto:hasib.cyber.etarnity@gmail.com"
+                className="flex items-center gap-1.5 hover:text-cyan-300 transition-colors"
+              >
+                <Mail className="w-3.5 h-3.5 text-cyan-400" />
+                <span>hasib.cyber.etarnity@gmail.com</span>
+              </a>
+              <a 
+                href="tel:+8801873510583"
+                className="flex items-center gap-1.5 hover:text-cyan-300 transition-colors"
+              >
+                <Phone className="w-3.5 h-3.5 text-cyan-400" />
+                <span>+880 1873-510583</span>
               </a>
             </div>
           </motion.div>
@@ -143,7 +211,7 @@ export default function Hero({ onOpenResume }: HeroProps) {
                   {/* Personal Profile Picture */}
                   <img
                     src={imgSrc}
-                    alt="Md. Hasib - Cybersecurity Specialist"
+                    alt="Hasib Hossain - Cybersecurity Specialist"
                     onError={() => setImgSrc('/avatar.svg')}
                     className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 filter brightness-95 contrast-105"
                   />
@@ -160,7 +228,7 @@ export default function Hero({ onOpenResume }: HeroProps) {
                   {/* Top Floating Badge */}
                   <div className="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-md bg-black/80 backdrop-blur-md border border-cyan-500/40 font-mono text-[10px] text-cyan-300 flex items-center gap-1.5 shadow-lg">
                     <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping" />
-                    <span>RED_TEAM // OPERATOR</span>
+                    <span>APPSEC // AUDITOR</span>
                   </div>
 
                   {/* Kali Linux Crest Watermark */}
@@ -177,17 +245,17 @@ export default function Hero({ onOpenResume }: HeroProps) {
                 <div className="pt-3 px-2 pb-1 font-mono text-xs flex items-center justify-between">
                   <div>
                     <div className="text-white font-bold text-sm tracking-wide">
-                      MD. HASIB
+                      HASIB HOSSAIN
                     </div>
                     <div className="text-[11px] text-cyan-400/90 tracking-wider">
-                      OFFENSIVE SECURITY RESEARCHER
+                      ETARNITY GLOBAL INNOVATION
                     </div>
                   </div>
 
                   <div className="text-right">
                     <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] bg-emerald-950/80 border border-emerald-500/40 text-emerald-400 font-semibold">
                       <ShieldCheck className="w-3 h-3 text-emerald-400" />
-                      VERIFIED
+                      VERIFIED PRO
                     </span>
                   </div>
                 </div>

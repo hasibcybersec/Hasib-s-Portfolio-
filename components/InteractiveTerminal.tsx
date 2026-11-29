@@ -28,53 +28,52 @@ const autoScenarios = [
     cmd: 'whoami --all',
     output: (
       <div className="space-y-1.5 text-xs text-slate-300 border-l-2 border-cyan-400 pl-3 py-1 bg-slate-950/60 rounded">
-        <p><span className="text-slate-400">OPERATOR:</span> <span className="text-cyan-300 font-bold">MD. HASIB</span></p>
-        <p><span className="text-slate-400">DESIGNATION:</span> Senior Penetration Tester & Red Team Security Specialist</p>
-        <p><span className="text-slate-400">CLEARANCE:</span> LEVEL 4 // OFFENSIVE CYBER WARFARE & THREAT MODELING</p>
-        <p><span className="text-slate-400">ACCREDITATIONS:</span> OSCP | CEH v12 | CompTIA Security+ | eJPT | CISSP Candidate</p>
+        <p><span className="text-slate-400">OPERATOR:</span> <span className="text-cyan-300 font-bold">HASIB HOSSAIN</span></p>
+        <p><span className="text-slate-400">DESIGNATION:</span> Cybersecurity & Web Security Specialist | Ethical Hacker</p>
+        <p><span className="text-slate-400">ORGANIZATION:</span> Etarnity Global Innovation (Khulna, Bangladesh)</p>
+        <p><span className="text-slate-400">FOCUS:</span> Web App Pentesting, OWASP Top 10, Kali Recon, Security Automation</p>
         <p><span className="text-slate-400">STATUS:</span> <span className="text-emerald-400 font-bold">AVAILABLE FOR ENTERPRISE AUDITS</span></p>
       </div>
     ),
   },
   {
-    cmd: 'nmap -sC -sV --script vuln 192.168.1.100',
+    cmd: 'curl -s https://hasibcybersec.github.io/WebSec-Shield-Audit/api/audit',
     output: (
       <div className="space-y-1 text-xs font-mono text-slate-300 bg-slate-950/60 p-2.5 rounded border border-slate-800">
-        <p className="text-cyan-400">Starting Nmap 7.94 ( https://nmap.org ) at 00:42:15</p>
-        <p>Nmap scan report for target.production.sec (192.168.1.100)</p>
-        <p className="text-slate-400">Host is up (0.00015s latency).</p>
+        <p className="text-cyan-400">[+] WebSec Shield Audit Engine Running</p>
+        <p className="text-slate-300">Auditing Content-Security-Policy & Security Headers...</p>
         <div className="py-1">
-          <p className="text-slate-200 font-bold">PORT      STATE  SERVICE     VERSION</p>
-          <p className="text-emerald-400">22/tcp    open   ssh         OpenSSH 9.8p1 (Encrypted)</p>
-          <p className="text-emerald-400">80/tcp    open   http        Next.js App Server (Turbopack)</p>
-          <p className="text-emerald-400">443/tcp   open   ssl/https   TLS 1.3 Active Cipher Suite</p>
-          <p className="text-amber-400">8080/tcp  open   http-proxy  Burp Suite Pro Enterprise API</p>
+          <p className="text-emerald-400">✓ Strict-Transport-Security (HSTS): max-age=31536000; includeSubDomains</p>
+          <p className="text-emerald-400">✓ Content-Security-Policy: default-src &apos;self&apos;; frame-ancestors &apos;none&apos;</p>
+          <p className="text-emerald-400">✓ X-Content-Type-Options: nosniff | X-Frame-Options: DENY</p>
+          <p className="text-emerald-400">✓ DNS Posture: CAA & DMARC Enforced via DNS-over-HTTPS</p>
         </div>
-        <p className="text-emerald-400 font-bold mt-1">[✓] Vulnerability Audit: 0 Unpatched Remote Code Execution vectors.</p>
+        <p className="text-emerald-400 font-bold mt-1">[✓] Audit Verdict: Grade A+ Posture Verified.</p>
       </div>
     ),
   },
   {
-    cmd: 'bloodhound-query --domain corp.local --compromise-path',
+    cmd: 'cybersec-toolkit --entropy --k-anonymity "P@ssw0rd2026!"',
     output: (
       <div className="space-y-1 text-xs font-mono text-slate-300 bg-slate-950/60 p-2.5 rounded border border-slate-800">
-        <p className="text-cyan-400">[+] BloodHound Active Directory Graph Traversal Active</p>
-        <p className="text-slate-300">Searching shortest paths to Domain Admin (DA)...</p>
-        <p className="text-amber-400">• Discovered Kerberoastable SPN: MSSQLSvc/db01.corp.local:1433</p>
-        <p className="text-amber-400">• Weak ACL: GenericAll permission found on Group Policy Object (GPO)</p>
-        <p className="text-emerald-400 font-bold mt-1">[+] Hardening Roadmap Produced: Tier-0 Asset Isolation & Kerberos AES Enforcement recommended.</p>
+        <p className="text-cyan-400">[+] CyberSec Toolkit: Shannon Entropy & Privacy Audit Active</p>
+        <p className="text-slate-300">Calculating keyspace entropy: 72.8 bits</p>
+        <p className="text-emerald-400">• Estimated GPU Brute-Force Crack Time: 128+ Years</p>
+        <p className="text-cyan-300">• HIBP Zero-Knowledge k-Anonymity Check: Clean (0 Breaches Found)</p>
       </div>
     ),
   },
   {
-    cmd: 'cat /etc/hasib_specializations.json',
+    cmd: 'cat /etc/hasib_profile.json',
     output: (
       <div className="space-y-1 text-xs font-mono text-slate-300 bg-slate-950/60 p-2.5 rounded border border-slate-800">
         <p className="text-cyan-300 font-bold">{`{`}</p>
-        <p className="pl-4 text-emerald-400">&quot;web_vapt&quot;: [&quot;OWASP Top 10&quot;, &quot;API BOLA&quot;, &quot;SSRF&quot;, &quot;IDOR&quot;, &quot;SQLi&quot;],</p>
-        <p className="pl-4 text-emerald-400">&quot;red_teaming&quot;: [&quot;Active Directory&quot;, &quot;EDR Evasion&quot;, &quot;Privilege Escalation&quot;],</p>
-        <p className="pl-4 text-emerald-400">&quot;cloud_security&quot;: [&quot;AWS IAM Hardening&quot;, &quot;Docker & Kubernetes Audit&quot;],</p>
-        <p className="pl-4 text-emerald-400">&quot;contact&quot;: &quot;hasib.cybersec@proton.me&quot;</p>
+        <p className="pl-4 text-emerald-400">&quot;name&quot;: &quot;Hasib Hossain&quot;,</p>
+        <p className="pl-4 text-emerald-400">&quot;company&quot;: &quot;Etarnity Global Innovation (Khulna, BD)&quot;,</p>
+        <p className="pl-4 text-emerald-400">&quot;specialization&quot;: [&quot;Web App Pentesting&quot;, &quot;OWASP Top 10&quot;, &quot;Kali Linux Recon&quot;],</p>
+        <p className="pl-4 text-emerald-400">&quot;email&quot;: &quot;hasib.cyber.etarnity@gmail.com&quot;,</p>
+        <p className="pl-4 text-emerald-400">&quot;phone&quot;: &quot;+880 1873-510583&quot;,</p>
+        <p className="pl-4 text-emerald-400">&quot;github&quot;: &quot;https://github.com/hasibcybersec&quot;</p>
         <p className="text-cyan-300 font-bold">{`}`}</p>
       </div>
     ),
@@ -242,10 +241,11 @@ export default function InteractiveTerminal() {
       case 'whoami':
         response = (
           <div className="text-xs space-y-1 text-slate-300 border-l-2 border-cyan-400 pl-3 py-1">
-            <p><span className="text-slate-400">NAME:</span> <span className="text-cyan-300 font-bold">MD. HASIB</span></p>
-            <p><span className="text-slate-400">ROLE:</span> Senior Cybersecurity Specialist & Penetration Tester</p>
-            <p><span className="text-slate-400">FOCUS:</span> Web App Pentesting, Cloud Security, Red Teaming</p>
-            <p><span className="text-slate-400">CLEARANCE:</span> LEVEL 4 // OFFENSIVE OPS</p>
+            <p><span className="text-slate-400">NAME:</span> <span className="text-cyan-300 font-bold">HASIB HOSSAIN</span></p>
+            <p><span className="text-slate-400">ROLE:</span> Cybersecurity & Web Security Specialist | Ethical Hacker</p>
+            <p><span className="text-slate-400">ORGANIZATION:</span> Etarnity Global Innovation (Khulna, Bangladesh)</p>
+            <p><span className="text-slate-400">FOCUS:</span> Web App Pentesting (OWASP Top 10), SSL/TLS & API Auditing, Kali Linux Recon</p>
+            <p><span className="text-slate-400">LOCATION:</span> Khulna, Bangladesh</p>
           </div>
         );
         break;
@@ -254,9 +254,9 @@ export default function InteractiveTerminal() {
         response = (
           <div className="text-xs space-y-1 text-slate-300">
             <p className="text-cyan-300 font-bold">SECURITY SPECIALIZATIONS & ARSENAL:</p>
-            <p>• <span className="text-emerald-400 font-bold">Offensive:</span> Burp Suite Pro, Metasploit, BloodHound, Mimikatz, SQLmap, Hydra, Hashcat</p>
-            <p>• <span className="text-emerald-400 font-bold">Defensive:</span> SIEM (Splunk, Wazuh), Snort, Suricata, AWS GuardDuty, Wireshark</p>
-            <p>• <span className="text-emerald-400 font-bold">Languages:</span> Python, Go, Bash, C/C++, JavaScript, SQL</p>
+            <p>• <span className="text-emerald-400 font-bold">Web Security & AppSec:</span> Burp Suite, OWASP ZAP, OWASP Top 10, SQLmap, Nikto, ffuf, Gobuster, WPScan, SSLScan, Cloudflare</p>
+            <p>• <span className="text-emerald-400 font-bold">Kali Linux & Network:</span> Kali Linux, Nmap, Metasploit, Wireshark, THC Hydra, John the Ripper, Aircrack-ng, Tor</p>
+            <p>• <span className="text-emerald-400 font-bold">Languages & Stack:</span> Python, Bash, PHP, JavaScript, TypeScript, C/C++, React, Next.js, Docker, Nginx, PostgreSQL, MySQL</p>
           </div>
         );
         break;
@@ -264,10 +264,9 @@ export default function InteractiveTerminal() {
       case 'projects':
         response = (
           <div className="text-xs space-y-1 text-slate-300">
-            <p className="text-cyan-300 font-bold">SECURITY RESEARCH & ENGAGEMENTS:</p>
-            <p>1. <span className="text-emerald-400 font-bold">Cloud Recon Engine:</span> Concurrent Go/Python scanner for public cloud assets.</p>
-            <p>2. <span className="text-emerald-400 font-bold">Banking API Pentest:</span> Identified and patched critical BOLA vulnerabilities.</p>
-            <p>3. <span className="text-emerald-400 font-bold">Active Directory Lab:</span> Multi-forest Kerberoasting & DCSync attack vectors.</p>
+            <p className="text-cyan-300 font-bold">HASIB&apos;S FEATURED LIVE SECURITY PLATFORMS:</p>
+            <p>1. <span className="text-emerald-400 font-bold">WebSec Shield Audit:</span> Live website scanner, CSP Analyzer, Header/CORS Auditor & DOM XSS Lab (<a href="https://hasibcybersec.github.io/WebSec-Shield-Audit/" target="_blank" rel="noreferrer" className="text-cyan-400 underline">Live Demo</a>)</p>
+            <p>2. <span className="text-emerald-400 font-bold">CyberSec Toolkit:</span> Zero-Knowledge Cryptographic Audit Suite, Shannon Entropy, HIBP k-Anonymity & Hash Lab (<a href="https://hasibcybersec.github.io/CyberSec-Toolkit/" target="_blank" rel="noreferrer" className="text-cyan-400 underline">Live Demo</a>)</p>
           </div>
         );
         break;
@@ -275,12 +274,12 @@ export default function InteractiveTerminal() {
       case 'certs':
         response = (
           <div className="text-xs space-y-1 text-slate-300">
-            <p className="text-cyan-300 font-bold">ACCREDITATIONS:</p>
-            <p>• OSCP (Offensive Security Certified Professional)</p>
-            <p>• CEH v12 (Certified Ethical Hacker)</p>
-            <p>• CompTIA Security+</p>
-            <p>• eJPT (eLearnSecurity Junior Penetration Tester)</p>
-            <p>• CISSP Candidate</p>
+            <p className="text-cyan-300 font-bold">ACCREDITATIONS & PRACTICAL SKILLS:</p>
+            <p>• Web Application Penetration Testing (OWASP Top 10)</p>
+            <p>• Kali Linux Offensive Reconnaissance & Exploitation</p>
+            <p>• TryHackMe & Hack The Box (Top 1% Labs)</p>
+            <p>• Python & Bash Security Automation</p>
+            <p>• Secure Platform Engineering at Etarnity Global Innovation</p>
           </div>
         );
         break;
@@ -308,10 +307,12 @@ export default function InteractiveTerminal() {
       case 'contact':
         response = (
           <div className="text-xs space-y-1 text-slate-300">
-            <p className="text-cyan-300 font-bold">CONTACT COORDINATES:</p>
+            <p className="text-cyan-300 font-bold">HASIB&apos;S VERIFIED CHANNELS:</p>
+            <p>• Email: <a href="mailto:hasib.cyber.etarnity@gmail.com" className="text-emerald-400 underline">hasib.cyber.etarnity@gmail.com</a></p>
+            <p>• Phone / WhatsApp: <span className="text-emerald-400 font-bold">+880 1873-510583</span></p>
             <p>• GitHub: <a href="https://github.com/hasibcybersec" target="_blank" rel="noreferrer" className="text-cyan-400 underline">https://github.com/hasibcybersec</a></p>
-            <p>• Email: <span className="text-emerald-400">hasib.cybersec@proton.me</span></p>
-            <p>• Telegram: <span className="text-emerald-400">@hasib_sec</span></p>
+            <p>• LinkedIn: <a href="https://www.linkedin.com/in/hasibcybersec/" target="_blank" rel="noreferrer" className="text-cyan-400 underline">linkedin.com/in/hasibcybersec</a></p>
+            <p>• Company: <span className="text-slate-300">Etarnity Global Innovation (Khulna, BD)</span></p>
           </div>
         );
         break;

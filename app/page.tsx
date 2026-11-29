@@ -3,11 +3,11 @@
 import React, { useState } from 'react';
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
-import ThreatArsenal from '@/components/ThreatArsenal';
 import Specializations from '@/components/Specializations';
+import SkillsSlider from '@/components/SkillsSlider';
 import Projects from '@/components/Projects';
-import Certifications from '@/components/Certifications';
 import InteractiveTerminal from '@/components/InteractiveTerminal';
+import Certifications from '@/components/Certifications';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import ResumeModal from '@/components/ResumeModal';
@@ -32,7 +32,7 @@ export default function Home() {
         <Navbar onOpenResume={() => setIsResumeOpen(true)} />
         <Hero onOpenResume={() => setIsResumeOpen(true)} />
         <Specializations />
-        <ThreatArsenal />
+        <SkillsSlider />
         <Projects />
         <InteractiveTerminal />
         <Certifications />

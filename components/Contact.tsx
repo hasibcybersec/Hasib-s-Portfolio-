@@ -14,9 +14,20 @@ import {
   Terminal,
   MessageSquare,
   FileText,
-  Download
+  Download,
+  Phone,
+  Building,
+  MapPin,
+  ExternalLink
 } from 'lucide-react';
 import GithubIcon from './GithubIcon';
+import { 
+  LinkedInIcon, 
+  FacebookIcon, 
+  InstagramIcon, 
+  XTwitterIcon, 
+  WhatsAppIcon 
+} from './SocialIcons';
 
 interface ContactProps {
   onOpenResume?: () => void;
@@ -212,14 +223,44 @@ export default function Contact({ onOpenResume }: ContactProps) {
               </div>
             </div>
 
-            {/* Direct Official Channels */}
+            {/* Direct Official Channels & Social Links */}
             <div className="rounded-2xl bg-white/[0.02] border border-white/5 p-6 space-y-3 font-mono text-xs">
-              <h4 className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
-                <Terminal className="w-4 h-4 text-cyan-400" />
-                <span>Verified Channels</span>
-              </h4>
+              <div className="flex items-center justify-between">
+                <h4 className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                  <Terminal className="w-4 h-4 text-cyan-400" />
+                  <span>Direct Coordinates</span>
+                </h4>
+                <span className="text-[10px] text-cyan-400 font-bold">KHULNA, BD</span>
+              </div>
 
               <div className="space-y-2">
+                {/* Email */}
+                <a
+                  href="mailto:hasib.cyber.etarnity@gmail.com"
+                  className="flex items-center justify-between p-3 rounded-xl bg-black/60 border border-white/5 hover:border-cyan-500/40 text-slate-300 hover:text-cyan-300 transition-colors group"
+                >
+                  <div className="flex items-center gap-2.5 truncate">
+                    <Mail className="w-4 h-4 text-cyan-400 group-hover:scale-110 transition-transform shrink-0" />
+                    <span className="truncate">hasib.cyber.etarnity@gmail.com</span>
+                  </div>
+                  <span className="text-[10px] text-cyan-400 font-bold shrink-0 ml-2">MAIL ↗</span>
+                </a>
+
+                {/* Phone / WhatsApp */}
+                <a
+                  href="https://wa.me/8801873510583"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between p-3 rounded-xl bg-black/60 border border-white/5 hover:border-emerald-500/40 text-slate-300 hover:text-emerald-300 transition-colors group"
+                >
+                  <div className="flex items-center gap-2.5">
+                    <Phone className="w-4 h-4 text-emerald-400 group-hover:scale-110 transition-transform shrink-0" />
+                    <span>+880 1873-510583</span>
+                  </div>
+                  <span className="text-[10px] text-emerald-400 font-bold">WHATSAPP ↗</span>
+                </a>
+
+                {/* GitHub */}
                 <a
                   href="https://github.com/hasibcybersec"
                   target="_blank"
@@ -230,24 +271,68 @@ export default function Contact({ onOpenResume }: ContactProps) {
                     <GithubIcon className="w-4 h-4 text-cyan-400 group-hover:scale-110 transition-transform" />
                     <span>github.com/hasibcybersec</span>
                   </div>
-                  <span className="text-[10px] text-cyan-400 font-bold">PROFILE ↗</span>
+                  <span className="text-[10px] text-cyan-400 font-bold">GITHUB ↗</span>
                 </a>
 
-                <div className="flex items-center justify-between p-3 rounded-xl bg-black/60 border border-white/5 text-slate-300">
+                {/* LinkedIn */}
+                <a
+                  href="https://www.linkedin.com/in/hasibcybersec/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between p-3 rounded-xl bg-black/60 border border-white/5 hover:border-blue-500/40 text-slate-300 hover:text-blue-300 transition-colors group"
+                >
                   <div className="flex items-center gap-2.5">
-                    <Mail className="w-4 h-4 text-cyan-400" />
-                    <span>hasib.cybersec@proton.me</span>
+                    <LinkedInIcon className="w-4 h-4 text-blue-400 group-hover:scale-110 transition-transform" />
+                    <span>linkedin.com/in/hasibcybersec</span>
                   </div>
-                  <span className="text-[10px] text-emerald-400">PGP READY</span>
+                  <span className="text-[10px] text-blue-400 font-bold">CONNECT ↗</span>
+                </a>
+
+                {/* Social Grid: Facebook, Instagram, X */}
+                <div className="grid grid-cols-3 gap-2 pt-1">
+                  <a
+                    href="https://www.facebook.com/hasibcybersec"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-2.5 rounded-xl bg-black/60 border border-white/5 hover:border-blue-500/40 flex flex-col items-center justify-center gap-1 text-slate-300 hover:text-blue-400 transition-colors text-center"
+                  >
+                    <FacebookIcon className="w-4 h-4 text-blue-400" />
+                    <span className="text-[10px]">Facebook</span>
+                  </a>
+
+                  <a
+                    href="https://www.instagram.com/hasibcybersec/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-2.5 rounded-xl bg-black/60 border border-white/5 hover:border-pink-500/40 flex flex-col items-center justify-center gap-1 text-slate-300 hover:text-pink-400 transition-colors text-center"
+                  >
+                    <InstagramIcon className="w-4 h-4 text-pink-400" />
+                    <span className="text-[10px]">Instagram</span>
+                  </a>
+
+                  <a
+                    href="https://x.com/hasibcybersec"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-2.5 rounded-xl bg-black/60 border border-white/5 hover:border-cyan-400/50 flex flex-col items-center justify-center gap-1 text-slate-300 hover:text-cyan-300 transition-colors text-center"
+                  >
+                    <XTwitterIcon className="w-4 h-4 text-cyan-300" />
+                    <span className="text-[10px]">Twitter / X</span>
+                  </a>
                 </div>
 
-                <div className="flex items-center justify-between p-3 rounded-xl bg-black/60 border border-white/5 text-slate-300">
-                  <div className="flex items-center gap-2.5">
-                    <MessageSquare className="w-4 h-4 text-cyan-400" />
-                    <span>@hasib_sec</span>
+                {/* Company Tag */}
+                <div className="pt-2 flex items-center justify-between text-[11px] text-slate-400 border-t border-white/5">
+                  <div className="flex items-center gap-1.5">
+                    <Building className="w-3.5 h-3.5 text-cyan-400" />
+                    <span>Etarnity Global Innovation</span>
                   </div>
-                  <span className="text-[10px] text-slate-500">TELEGRAM</span>
+                  <div className="flex items-center gap-1">
+                    <MapPin className="w-3.5 h-3.5 text-slate-500" />
+                    <span>Khulna, BD</span>
+                  </div>
                 </div>
+
               </div>
             </div>
 

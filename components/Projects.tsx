@@ -4,148 +4,214 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { 
   ShieldAlert, 
+  ExternalLink, 
   Terminal, 
-  Lock
+  Lock, 
+  Eye, 
+  CheckCircle2, 
+  Sparkles,
+  Search,
+  KeyRound,
+  ShieldCheck
 } from 'lucide-react';
 import GithubIcon from './GithubIcon';
 
 export default function Projects() {
-  const projects = [
+  const featuredProjects = [
     {
-      title: 'Automated Cloud Reconnaissance Engine',
-      category: 'OPEN SOURCE TOOLING',
-      severity: 'CRITICAL',
-      badgeColor: 'border-red-500/30 text-red-400 bg-red-950/20',
-      description: 'Engineered a concurrent Go/Python security tool discovering unauthenticated AWS S3 buckets, exposed Azure Blob containers, and unpatched Kubernetes dashboard APIs with automated MITRE ATT&CK tagging.',
-      impact: 'Adopted across security teams to reduce external attack surface reconnaissance time by 75%.',
-      technologies: ['Golang', 'Python', 'AWS SDK', 'Docker', 'MITRE ATT&CK', 'Kali Linux'],
-      github: 'https://github.com/hasibcybersec',
+      id: 'websec-shield',
+      title: 'WebSec Shield Audit',
+      subtitle: 'Live Website Security Scanner, CSP Analyzer, Header/CORS Auditor & DOM XSS Lab',
+      tag: 'FLAGSHIP APPSEC TOOL',
+      badgeColor: 'border-cyan-500/30 text-cyan-400 bg-cyan-950/30',
+      image: '/projects/websec-shield.jpg',
+      liveUrl: 'https://hasibcybersec.github.io/WebSec-Shield-Audit/',
+      githubUrl: 'https://github.com/hasibcybersec/WebSec-Shield-Audit',
+      description: 'An advanced client-side web application security auditor. Fetches live HTTP security headers, analyzes Content-Security-Policy (CSP) syntax for bypasses (unsafe-inline, unsafe-eval), and validates DNS security posture (CAA, DMARC) via DNS-over-HTTPS.',
+      highlights: [
+        'Content-Security-Policy (CSP) Analyzer & Bypass Detector',
+        'HTTP Headers, CORS & Cookies Audit (HSTS, X-Frame-Options, SameSite)',
+        'DOM XSS Sink & Source Scanner with interactive payload testing',
+        'Subresource Integrity (SRI) & security.txt compliance validator',
+      ],
+      technologies: ['Client-Side AppSec', 'CSP Engine', 'DoH / DNS', 'DOM XSS Lab', 'MDN Observatory'],
     },
     {
-      title: 'Fintech Core Banking API Penetration Test',
-      category: 'COMMERCIAL VAPT ENGAGEMENT',
-      severity: 'HIGH SEVERITY',
-      badgeColor: 'border-amber-500/30 text-amber-400 bg-amber-950/20',
-      description: 'Conducted rigorous white-box and grey-box assessments on microservices. Discovered critical Broken Object Level Authorization (BOLA) enabling unauthorized transactions and JWT token forging.',
-      impact: 'Eliminated catastrophic financial exposure prior to production regulatory go-live audit.',
-      technologies: ['Burp Suite Pro', 'Postman', 'OAuth2', 'JWT Forensics', 'Python Scripts'],
-      github: 'https://github.com/hasibcybersec',
-    },
-    {
-      title: 'Active Directory Forest Breach & Hardening Lab',
-      category: 'RED TEAM RESEARCH',
-      severity: 'CRITICAL',
-      badgeColor: 'border-red-500/30 text-red-400 bg-red-950/20',
-      description: 'Architected and documented a multi-forest hybrid Active Directory test environment replicating enterprise misconfigurations (Kerberoasting, AS-REP Roasting, DCSync, and ACL abuse).',
-      impact: 'Produced a comprehensive 40-page hardening guide and audit script for sysadmins.',
-      technologies: ['BloodHound', 'Mimikatz', 'PowerView', 'Impacket', 'Windows Server 2022'],
-      github: 'https://github.com/hasibcybersec',
-    },
-    {
-      title: 'Custom EDR Evasion Loader (C / WinAPI)',
-      category: 'MALWARE RESEARCH',
-      severity: 'R&D',
-      badgeColor: 'border-purple-500/30 text-purple-400 bg-purple-950/20',
-      description: 'Researched modern Endpoint Detection & Response (EDR) memory hooks. Implemented direct system calls (Syswhispers3), AMSI/ETW memory patching, and AES-256 payload decryption.',
-      impact: 'Demonstrated defensive bypass vectors to enhance corporate blue-team SIEM detection rules.',
-      technologies: ['C / C++', 'Windows Internals', 'Direct Syscalls', 'Ghidra', 'x64dbg'],
-      github: 'https://github.com/hasibcybersec',
+      id: 'cybersec-toolkit',
+      title: 'CyberSec Toolkit',
+      subtitle: 'Ethical Hacking, OSINT Recon & Cryptographic Audit Suite',
+      tag: 'ZERO-KNOWLEDGE CRYPTO SUITE',
+      badgeColor: 'border-emerald-500/30 text-emerald-400 bg-emerald-950/30',
+      image: '/projects/cybersec-toolkit.jpg',
+      liveUrl: 'https://hasibcybersec.github.io/CyberSec-Toolkit/',
+      githubUrl: 'https://github.com/hasibcybersec/CyberSec-Toolkit',
+      description: 'A comprehensive zero-knowledge cryptographic & offensive security toolkit. Computes Shannon entropy, estimates GPU brute-force crack time across clusters, and safely queries HaveIBeenPwned breaches via k-Anonymity without exposing passwords.',
+      highlights: [
+        'Password Entropy & Breach Analyzer with Shannon math & charset calculations',
+        'Privacy-preserving HIBP k-Anonymity check (only 5 SHA-1 chars dispatched)',
+        'Hash Lab & Identifier (MD5, SHA-1, SHA-256, NTLM, Bcrypt identification)',
+        'Live DNS & Email Reconnaissance alongside JWT & offensive payload generators',
+      ],
+      technologies: ['Zero-Knowledge Cryptography', 'Shannon Entropy', 'k-Anonymity API', 'Hash Lab', 'OSINT Recon'],
     },
   ];
 
   return (
     <section id="projects" className="py-20 md:py-28 bg-[#02050f] relative border-t border-white/5">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+      
+      {/* Background Grid */}
+      <div className="absolute inset-0 cyber-grid opacity-20 pointer-events-none" />
+
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
         
         {/* Section Heading */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
           <div>
             <div className="inline-flex items-center gap-2 text-cyan-400 font-mono text-xs tracking-wider mb-2">
               <ShieldAlert className="w-4 h-4" />
-              <span>SECURITY RESEARCH</span>
+              <span>LIVE SECURITY RESEARCH & TOOLS</span>
             </div>
             <h2 className="text-3xl sm:text-4xl font-extrabold font-mono text-white tracking-tight">
-              Featured Security Projects
+              Featured Security Platforms
             </h2>
             <p className="text-slate-400 text-sm mt-2 max-w-xl leading-relaxed">
-              Real-world attack simulations, defensive tooling, and responsible disclosures.
+              Production web applications and auditing suites engineered by Hasib Hossain for penetration testers, security engineers, and developers.
             </p>
           </div>
 
-          <div className="mt-4 md:mt-0 font-mono text-xs text-slate-500">
-            CONFIDENTIAL DATA REDACTED
+          <div className="mt-4 md:mt-0 font-mono text-xs text-emerald-400 flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            <span>LIVE & DEPLOYED ON GITHUB PAGES</span>
           </div>
         </div>
 
-        {/* Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {projects.map((proj, idx) => (
+        {/* Featured Projects Showcase */}
+        <div className="space-y-12">
+          {featuredProjects.map((project, idx) => (
             <motion.div
-              key={proj.title}
-              initial={{ opacity: 0, y: 20 }}
+              key={project.id}
+              initial={{ opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: idx * 0.08 }}
-              className="rounded-2xl bg-white/[0.02] border border-white/5 p-6 sm:p-7 flex flex-col justify-between hover:border-cyan-500/40 hover:bg-white/[0.03] transition-all group shadow-sm hover:shadow-[0_0_25px_rgba(0,229,255,0.08)]"
+              transition={{ duration: 0.5, delay: idx * 0.1 }}
+              className="rounded-3xl bg-[#030713]/90 border border-white/10 hover:border-cyan-500/40 transition-all overflow-hidden shadow-2xl group"
             >
-              <div>
-                <div className="flex items-center justify-between mb-3.5">
-                  <span className="text-xs font-mono text-cyan-400 font-semibold tracking-wider">
-                    {proj.category}
-                  </span>
-                  <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full border ${proj.badgeColor}`}>
-                    {proj.severity}
-                  </span>
-                </div>
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
+                
+                {/* Visual Preview / Screenshot (Lg: 7 cols) */}
+                <div className="lg:col-span-7 relative overflow-hidden bg-slate-950 min-h-[260px] sm:min-h-[340px] flex items-center justify-center p-3 sm:p-5 border-b lg:border-b-0 lg:border-r border-white/10">
+                  <div className="relative w-full h-full rounded-xl overflow-hidden border border-white/10 group-hover:border-cyan-400/40 transition-colors shadow-inner bg-black">
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-700"
+                    />
+                    
+                    {/* Subtle Overlay & Scanning Lines */}
+                    <div className="absolute inset-0 scanlines opacity-20 pointer-events-none" />
 
-                <h3 className="text-base sm:text-lg font-bold font-mono text-white group-hover:text-cyan-300 transition-colors mb-2.5">
-                  {proj.title}
-                </h3>
+                    {/* Corner Reticles */}
+                    <div className="absolute top-2 left-2 w-3 h-3 border-t-2 border-l-2 border-cyan-400/80" />
+                    <div className="absolute top-2 right-2 w-3 h-3 border-t-2 border-r-2 border-cyan-400/80" />
+                    <div className="absolute bottom-2 left-2 w-3 h-3 border-b-2 border-l-2 border-cyan-400/80" />
+                    <div className="absolute bottom-2 right-2 w-3 h-3 border-b-2 border-r-2 border-cyan-400/80" />
 
-                <p className="text-xs text-slate-400 leading-relaxed mb-4">
-                  {proj.description}
-                </p>
-
-                <div className="p-3 rounded-xl bg-black/60 border border-white/5 mb-5 font-mono text-xs">
-                  <div className="text-[10px] text-slate-500 uppercase">MEASURABLE IMPACT:</div>
-                  <div className="text-emerald-400 mt-0.5">
-                    {proj.impact}
+                    {/* Quick Live Preview Tag */}
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="absolute bottom-3 right-3 px-3 py-1.5 rounded-lg bg-black/80 backdrop-blur-md border border-cyan-500/40 text-[11px] font-mono text-cyan-300 flex items-center gap-1.5 hover:bg-cyan-500 hover:text-black font-semibold transition-all shadow-lg"
+                    >
+                      <span>Open Live Tool</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
                   </div>
                 </div>
-              </div>
 
-              <div>
-                {/* Tech Pills */}
-                <div className="flex flex-wrap gap-1.5 font-mono text-[11px] pt-4 border-t border-white/5">
-                  {proj.technologies.map((t) => (
-                    <span 
-                      key={t}
-                      className="px-2 py-0.5 rounded-md bg-white/[0.03] border border-white/5 text-slate-400"
+                {/* Details & Action (Lg: 5 cols) */}
+                <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between">
+                  <div className="space-y-4">
+                    
+                    {/* Badge Pill */}
+                    <div className="flex items-center justify-between">
+                      <span className={`text-[10px] font-mono px-2.5 py-0.5 rounded-full border ${project.badgeColor} font-semibold uppercase tracking-wider`}>
+                        {project.tag}
+                      </span>
+                      <span className="text-[11px] font-mono text-emerald-400 flex items-center gap-1">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                        ONLINE
+                      </span>
+                    </div>
+
+                    {/* Title & Subtitle */}
+                    <div>
+                      <h3 className="text-xl sm:text-2xl font-bold font-mono text-white group-hover:text-cyan-300 transition-colors">
+                        {project.title}
+                      </h3>
+                      <p className="text-xs text-cyan-400/90 font-mono mt-1">
+                        {project.subtitle}
+                      </p>
+                    </div>
+
+                    {/* Description */}
+                    <p className="text-xs text-slate-300 leading-relaxed font-sans">
+                      {project.description}
+                    </p>
+
+                    {/* Key Capabilities */}
+                    <div className="space-y-1.5 pt-1">
+                      <div className="text-[11px] font-mono text-slate-400 uppercase tracking-wider">
+                        Core Security Modules:
+                      </div>
+                      {project.highlights.map((h, i) => (
+                        <div key={i} className="flex items-start gap-2 text-xs text-slate-300">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400 shrink-0 mt-0.5" />
+                          <span>{h}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    {/* Tech Badges */}
+                    <div className="flex flex-wrap gap-1.5 pt-2">
+                      {project.technologies.map((t) => (
+                        <span 
+                          key={t}
+                          className="px-2.5 py-0.5 rounded-md bg-white/5 border border-white/10 text-[10px] font-mono text-slate-300"
+                        >
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+
+                  </div>
+
+                  {/* Bottom Action Buttons */}
+                  <div className="flex items-center gap-3 pt-6 mt-4 border-t border-white/5 font-mono text-xs">
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-bold flex items-center justify-center gap-2 transition-all shadow-[0_0_15px_rgba(0,229,255,0.3)] cursor-pointer"
                     >
-                      {t}
-                    </span>
-                  ))}
+                      <ExternalLink className="w-4 h-4" />
+                      <span>Launch Live Demo</span>
+                    </a>
+
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="py-2.5 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-cyan-400/50 text-slate-200 flex items-center justify-center gap-2 transition-all cursor-pointer"
+                      title="View GitHub Repository"
+                    >
+                      <GithubIcon className="w-4 h-4 text-cyan-400" />
+                      <span>Source</span>
+                    </a>
+                  </div>
+
                 </div>
 
-                {/* Actions */}
-                <div className="mt-5 flex items-center gap-4 text-xs font-mono">
-                  <a
-                    href={proj.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-cyan-400 hover:text-cyan-300 transition-colors"
-                  >
-                    <GithubIcon className="w-3.5 h-3.5" />
-                    <span>GitHub Profile</span>
-                  </a>
-                  <a
-                    href="#terminal"
-                    className="inline-flex items-center gap-1.5 text-slate-400 hover:text-slate-200 transition-colors"
-                  >
-                    <Terminal className="w-3.5 h-3.5" />
-                    <span>Run In Terminal</span>
-                  </a>
-                </div>
               </div>
             </motion.div>
           ))}
