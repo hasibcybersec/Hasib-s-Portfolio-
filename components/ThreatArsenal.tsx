@@ -3,7 +3,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { 
-  Shield, 
   Terminal, 
   Bug, 
   Search, 
@@ -12,8 +11,7 @@ import {
   Database, 
   Wifi, 
   Layers, 
-  Crosshair,
-  Code2
+  Crosshair
 } from 'lucide-react';
 
 interface Tool {
@@ -111,34 +109,35 @@ export default function ThreatArsenal() {
     : tools.filter(t => t.category === activeFilter);
 
   return (
-    <section id="arsenal" className="py-20 md:py-28 bg-[#02050c] border-t border-slate-900 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="arsenal" className="py-20 md:py-28 bg-[#01040a] relative border-t border-white/5">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
         
         {/* Section Heading */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
           <div>
-            <div className="flex items-center gap-2 text-cyan-400 font-mono text-xs tracking-wider mb-2">
+            <div className="inline-flex items-center gap-2 text-cyan-400 font-mono text-xs tracking-wider mb-2">
               <Terminal className="w-4 h-4" />
-              <span>// SECURITY TOOLKIT & CAPABILITIES</span>
+              <span>SECURITY TOOLKIT</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold font-mono text-white">
-              KALI LINUX ARSENAL
+            <h2 className="text-3xl sm:text-4xl font-extrabold font-mono text-white tracking-tight">
+              Kali Linux Arsenal
             </h2>
-            <p className="text-slate-400 text-sm mt-2 max-w-xl font-mono">
-              Field-proven industry standards utilized daily for penetration testing, adversary simulation, and defensive forensics.
+            <p className="text-slate-400 text-sm mt-2 max-w-xl leading-relaxed">
+              Industry standards leveraged daily for offensive security audits and defensive forensics.
             </p>
           </div>
 
           {/* Filter Pills */}
-          <div className="flex flex-wrap gap-1.5 mt-6 md:mt-0 font-mono text-xs">
+          <div className="flex flex-wrap gap-1.5 mt-5 md:mt-0 font-mono text-xs">
             {categories.map((cat) => (
               <button
+                type="button"
                 key={cat}
                 onClick={() => setActiveFilter(cat)}
-                className={`px-3 py-1.5 rounded transition-all cursor-pointer ${
+                className={`px-3 py-1.5 rounded-full transition-all cursor-pointer ${
                   activeFilter === cat
                     ? 'bg-cyan-500 text-slate-950 font-bold shadow-[0_0_12px_rgba(0,229,255,0.4)]'
-                    : 'bg-slate-900 border border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700'
+                    : 'bg-white/5 border border-white/5 text-slate-400 hover:text-slate-200 hover:bg-white/10'
                 }`}
               >
                 {cat}
@@ -148,7 +147,7 @@ export default function ThreatArsenal() {
         </div>
 
         {/* Tools Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
           {filteredTools.map((tool, idx) => {
             const IconComponent = tool.icon;
             return (
@@ -156,23 +155,23 @@ export default function ThreatArsenal() {
                 key={tool.name}
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: idx * 0.05 }}
-                className="rounded-lg bg-[#070b14] border border-slate-800/80 p-5 hover:border-cyan-500/50 transition-all flex flex-col justify-between group shadow-lg hover:shadow-[0_0_20px_rgba(0,229,255,0.1)]"
+                transition={{ duration: 0.35, delay: idx * 0.04 }}
+                className="rounded-2xl bg-white/[0.02] border border-white/5 p-5 hover:border-cyan-500/40 hover:bg-white/[0.03] transition-all flex flex-col justify-between group shadow-sm hover:shadow-[0_0_20px_rgba(0,229,255,0.08)]"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-4">
+                  <div className="flex items-center justify-between mb-3.5">
                     <div 
-                      className="w-10 h-10 rounded border border-slate-800 flex items-center justify-center bg-slate-900/80 group-hover:border-cyan-400 transition-colors"
+                      className="w-10 h-10 rounded-xl border border-white/10 flex items-center justify-center bg-slate-900/90 group-hover:border-cyan-400/50 transition-colors"
                       style={{ color: tool.color }}
                     >
                       <IconComponent className="w-5 h-5" />
                     </div>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-400">
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/5 text-slate-400">
                       {tool.category}
                     </span>
                   </div>
 
-                  <h3 className="text-base font-bold font-mono text-white group-hover:text-cyan-300 transition-colors">
+                  <h3 className="text-sm font-bold font-mono text-white group-hover:text-cyan-300 transition-colors">
                     {tool.name}
                   </h3>
                   <p className="text-xs text-slate-400 mt-1 leading-relaxed">
@@ -180,14 +179,14 @@ export default function ThreatArsenal() {
                   </p>
                 </div>
 
-                <div className="mt-5 space-y-3 pt-3 border-t border-slate-800/60 font-mono">
+                <div className="mt-5 space-y-2.5 pt-3 border-t border-white/5 font-mono">
                   {/* Proficiency Bar */}
                   <div>
                     <div className="flex justify-between text-[11px] text-slate-400 mb-1">
                       <span>MASTERY</span>
                       <span className="text-cyan-400 font-bold">{tool.proficiency}%</span>
                     </div>
-                    <div className="w-full h-1 bg-slate-900 rounded-full overflow-hidden">
+                    <div className="w-full h-1 bg-white/5 rounded-full overflow-hidden">
                       <div 
                         className="h-full bg-gradient-to-r from-blue-500 to-cyan-400 rounded-full"
                         style={{ width: `${tool.proficiency}%` }}
@@ -195,8 +194,8 @@ export default function ThreatArsenal() {
                     </div>
                   </div>
 
-                  {/* Command Line Preview */}
-                  <div className="p-2 rounded bg-black/60 border border-slate-900 text-[10px] text-slate-400 truncate flex items-center gap-1.5">
+                  {/* Command Preview */}
+                  <div className="p-2 rounded-lg bg-black/60 border border-white/5 text-[10px] text-slate-400 truncate flex items-center gap-1.5">
                     <span className="text-cyan-400 select-none">$</span>
                     <span className="font-mono truncate">{tool.command}</span>
                   </div>

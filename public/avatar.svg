@@ -1,0 +1,72 @@
+<svg width="600" height="700" viewBox="0 0 600 700" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="bgGrad" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#0b172a"/>
+      <stop offset="60%" stop-color="#030712"/>
+      <stop offset="100%" stop-color="#010308"/>
+    </radialGradient>
+    <linearGradient id="glowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00e5ff"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="neonSweep" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00e5ff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#00e5ff" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#00e5ff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="cyberGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="600" height="700" fill="url(#bgGrad)"/>
+  
+  <!-- Subtle Security Grid Matrix -->
+  <g opacity="0.12" stroke="#00e5ff" stroke-width="1">
+    <line x1="120" y1="0" x2="120" y2="700"/>
+    <line x1="300" y1="0" x2="300" y2="700"/>
+    <line x1="480" y1="0" x2="480" y2="700"/>
+    <line x1="0" y1="200" x2="600" y2="200"/>
+    <line x1="0" y1="450" x2="600" y2="450"/>
+    <circle cx="300" cy="280" r="170" stroke-dasharray="6 6"/>
+    <circle cx="300" cy="280" r="210" stroke-dasharray="3 9"/>
+  </g>
+
+  <!-- Torso / Shoulders Silhouette -->
+  <path d="M120 700 C140 560, 210 500, 260 480 L340 480 C390 500, 460 560, 480 700 Z" fill="#060c18" stroke="url(#glowGrad)" stroke-width="2"/>
+  
+  <!-- Tactical Collar V-Neck -->
+  <path d="M240 480 L270 435 L330 435 L360 480 Z" fill="#091424" stroke="#00e5ff" stroke-opacity="0.4" stroke-width="1.5"/>
+
+  <!-- Face / Head Silhouette -->
+  <path d="M250 250 C250 170, 350 170, 350 250 C350 320, 335 370, 300 400 C265 370, 250 320, 250 250 Z" fill="#0b1728" stroke="#00e5ff" stroke-opacity="0.5" stroke-width="2"/>
+
+  <!-- Tactical Cyber Hoodie Arch -->
+  <path d="M215 250 C215 130, 385 130, 385 250 C385 370, 360 440, 300 450 C240 440, 215 370, 215 250 Z" fill="none" stroke="url(#glowGrad)" stroke-width="3" filter="url(#cyberGlow)"/>
+
+  <!-- Cyber Visor / Glowing Eyes HUD -->
+  <polygon points="260,265 340,265 330,290 270,290" fill="#00e5ff" fill-opacity="0.9" filter="url(#cyberGlow)"/>
+  <line x1="245" y1="277" x2="355" y2="277" stroke="#ffffff" stroke-width="2"/>
+  
+  <!-- Kali Linux Dragon Insignia Watermark on chest -->
+  <g transform="translate(265, 520) scale(0.09)" opacity="0.35">
+    <path d="M800 400..." fill="#00e5ff"/>
+  </g>
+
+  <!-- Binary Matrix HUD Decals -->
+  <g opacity="0.4" fill="#00e5ff" font-family="monospace" font-size="11">
+    <text x="260" y="360">01001000 01010011</text>
+    <text x="280" y="380">SYS_ADMIN: HASIB</text>
+  </g>
+
+  <!-- Glowing Scanner Laser Beam -->
+  <rect x="50" y="276" width="500" height="2" fill="url(#neonSweep)" filter="url(#cyberGlow)"/>
+
+  <!-- Target reticle brackets -->
+  <path d="M25 55 L25 25 L55 25" stroke="#00e5ff" stroke-width="3" fill="none"/>
+  <path d="M575 55 L575 25 L545 25" stroke="#00e5ff" stroke-width="3" fill="none"/>
+  <path d="M25 645 L25 675 L55 675" stroke="#00e5ff" stroke-width="3" fill="none"/>
+  <path d="M575 645 L575 675 L545 675" stroke="#00e5ff" stroke-width="3" fill="none"/>
+</svg>
