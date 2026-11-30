@@ -39,11 +39,11 @@ export default function ExperienceEducation() {
         'Leading information security architecture, web application penetration testing, vulnerability assessments, and secure full-stack platform engineering.',
     },
     {
-      organization: 'Obsesni7 Game Studio',
+      organization: 'Obsession E7',
       role: 'Game Alpha Tester & Planning / HR Department',
       period: 'Experience',
       location: 'Remote / Studio',
-      logo: '/logos/obsesni7.webp',
+      logo: '/logos/obsession-e7.webp',
       fallbackIcon: <Gamepad2 className="w-5 h-5 text-zinc-300" />,
       description:
         'Executed pre-release game alpha testing, gameplay QA, and issue reproduction while supporting team planning and human resources coordination.',
