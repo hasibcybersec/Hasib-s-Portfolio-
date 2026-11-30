@@ -17,7 +17,7 @@ export default function Navbar({ onOpenResume }: NavbarProps) {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
 
-      const sections = ['about', 'focus', 'arsenal', 'projects', 'contact'];
+      const sections = ['about', 'focus', 'experience', 'arsenal', 'projects', 'contact'];
       for (const section of sections) {
         const el = document.getElementById(section);
         if (el) {
@@ -37,6 +37,7 @@ export default function Navbar({ onOpenResume }: NavbarProps) {
   const navLinks = [
     { id: 'about', name: 'About', href: '#about' },
     { id: 'focus', name: 'Focus', href: '#focus' },
+    { id: 'experience', name: 'Experience', href: '#experience' },
     { id: 'arsenal', name: 'Arsenal', href: '#arsenal' },
     { id: 'projects', name: 'Projects', href: '#projects' },
     { id: 'contact', name: 'Contact', href: '#contact' },

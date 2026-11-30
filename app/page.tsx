@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
 import Specializations from '@/components/Specializations';
+import ExperienceEducation from '@/components/ExperienceEducation';
 import SkillsSlider from '@/components/SkillsSlider';
 import Projects from '@/components/Projects';
 import Contact from '@/components/Contact';
@@ -25,6 +26,7 @@ export default function Home() {
         <Navbar onOpenResume={() => setIsResumeOpen(true)} />
         <Hero onOpenResume={() => setIsResumeOpen(true)} />
         <Specializations />
+        <ExperienceEducation />
         <SkillsSlider />
         <Projects />
         <Contact onOpenResume={() => setIsResumeOpen(true)} />
